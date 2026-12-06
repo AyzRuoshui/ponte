@@ -2,6 +2,7 @@
 
 日期：2026-12-07（早于排期 2027-01-07）
 仓库：https://github.com/AyzRuoshui/ponte
+更新：M3-A live 联调已完成，见 `docs/M3-REPORT.md`；本报告保留 M2 时点的 Agent 核心状态。
 
 ## 完成项
 

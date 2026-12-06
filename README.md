@@ -4,7 +4,7 @@
 
 > External name: **Ponte Trade** (Portuguese "ponte" = bridge). The repository and Solidity contracts keep the short name `Ponte`.
 >
-> Status: **M2 — agent core + Sepolia deployment**. Contracts v1 are deployed on Arbitrum Sepolia (addresses below); 72 contract tests and 22 agent tests pass. Agent: mock RFQ → 3 quotes → landed cost → one negotiation round → draft PO. Frontend and demo are M4 work.
+> Status: **M3-A — live agent + Sepolia deployment**. Contracts v1 are deployed on Arbitrum Sepolia (addresses below); 72 contract tests and 23 agent tests pass. Agent runs the mock pipeline or the live `hy4-flash` pipeline (streaming, no rule-engine fallback): RFQ → 3 quotes → landed cost → one negotiation round → draft PO. Frontend and demo are M4 work.
 
 ## Problem
 

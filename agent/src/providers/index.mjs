@@ -27,6 +27,10 @@ export function createProvider({
       jsonMode: String(env.LLM_JSON_MODE ?? "true") !== "false",
       temperature: Number(env.LLM_TEMPERATURE ?? 0.2),
       timeoutMs: Number(env.LLM_TIMEOUT_MS ?? 60_000),
+      thinking: env.LLM_THINKING || "disabled",
+      maxTokens: Number(env.LLM_MAX_TOKENS ?? 8_000),
+      reasoningEffort: env.LLM_REASONING_EFFORT || "no_think",
+      stream: String(env.LLM_STREAM ?? "true") === "true",
     });
   }
   throw new ProviderConfigError(`unknown LLM_MODE "${mode}" (expected mock or live)`);

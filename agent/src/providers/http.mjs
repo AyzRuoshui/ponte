@@ -45,9 +45,45 @@ export function parseJsonContent(text) {
   }
 }
 
+async function readSseContent(response) {
+  if (!response.body) throw new ProviderError("LLM streaming response has no body");
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let content = "";
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let newline = buffer.indexOf("\n");
+      while (newline >= 0) {
+        const line = buffer.slice(0, newline).trim();
+        buffer = buffer.slice(newline + 1);
+        if (line.startsWith("data:")) {
+          const data = line.slice(5).trim();
+          if (data && data !== "[DONE]") {
+            try {
+              const event = JSON.parse(data);
+              const delta = event?.choices?.[0]?.delta?.content;
+              if (typeof delta === "string") content += delta;
+            } catch {
+              // Ignore keep-alive or malformed SSE frames.
+            }
+          }
+        }
+        newline = buffer.indexOf("\n");
+      }
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return content;
+}
+
 /**
  * OpenAI-compatible chat-completions provider.
- * Configure with LLM_BASE_URL, LLM_API_KEY, LLM_MODEL (default hy4-flash).
+ * Configure with LLM_BASE_URL, LLM_API_KEY, LLM_MODEL (default hy4-flash), LLM_THINKING (default disabled).
  * There is deliberately no fallback to the mock provider or a rule engine.
  */
 export class HttpProvider {
@@ -59,6 +95,10 @@ export class HttpProvider {
     jsonMode = true,
     temperature = 0.2,
     timeoutMs = 60_000,
+    thinking = "disabled",
+    maxTokens = 8_000,
+    reasoningEffort = "no_think",
+    stream = false,
   }) {
     if (!baseUrl) throw new ProviderConfigError("LLM_BASE_URL is required in live mode");
     if (!apiKey) throw new ProviderConfigError("LLM_API_KEY is required in live mode");
@@ -74,14 +114,17 @@ export class HttpProvider {
     this.jsonMode = jsonMode;
     this.temperature = temperature;
     this.timeoutMs = timeoutMs;
+    this.thinking = thinking;
+    this.maxTokens = maxTokens;
+    this.reasoningEffort = reasoningEffort;
+    this.stream = stream;
   }
 
   async chatJson({ system, user }) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), this.timeoutMs);
-    let response;
     try {
-      response = await this.fetchImpl(this.endpoint, {
+      const response = await this.fetchImpl(this.endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -90,37 +133,50 @@ export class HttpProvider {
         body: JSON.stringify({
           model: this.model,
           temperature: this.temperature,
-          max_tokens: 3000,
+          max_tokens: this.maxTokens,
+          stream: this.stream,
           messages: [
             { role: "system", content: system },
             { role: "user", content: user },
           ],
           ...(this.jsonMode ? { response_format: { type: "json_object" } } : {}),
+          ...(this.thinking && this.thinking !== "none" ? { thinking: { type: this.thinking } } : {}),
+          ...(this.reasoningEffort ? { reasoning_effort: this.reasoningEffort } : {}),
         }),
         signal: controller.signal,
       });
+
+      if (!response.ok) {
+        const body = await response.text().catch(() => "");
+        throw new ProviderError(`LLM HTTP ${response.status}`, {
+          status: response.status,
+          body: body.slice(0, 500),
+        });
+      }
+
+      const content = this.stream
+        ? await readSseContent(response)
+        : await response
+            .json()
+            .then((payload) => payload?.choices?.[0]?.message?.content)
+            .catch((error) => {
+              throw new ProviderError(`LLM response is not JSON: ${error.message}`);
+            });
+
+      if (typeof content !== "string" || content.trim() === "") {
+        throw new ProviderError(
+          this.stream
+            ? "LLM stream ended without content"
+            : "LLM response is missing choices[0].message.content",
+        );
+      }
+      return parseJsonContent(content);
     } catch (error) {
+      if (error instanceof ProviderError) throw error;
       throw new ProviderError(`LLM request failed: ${error.message}`);
     } finally {
       clearTimeout(timer);
     }
-
-    if (!response.ok) {
-      const body = await response.text().catch(() => "");
-      throw new ProviderError(`LLM HTTP ${response.status}`, {
-        status: response.status,
-        body: body.slice(0, 500),
-      });
-    }
-
-    const payload = await response.json().catch((error) => {
-      throw new ProviderError(`LLM response is not JSON: ${error.message}`);
-    });
-    const content = payload?.choices?.[0]?.message?.content;
-    if (typeof content !== "string" || content.trim() === "") {
-      throw new ProviderError("LLM response is missing choices[0].message.content");
-    }
-    return parseJsonContent(content);
   }
 
   async parseRfq(input) {

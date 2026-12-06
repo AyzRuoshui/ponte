@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   createProvider,
+  HttpProvider,
   ProviderConfigError,
   ProviderError,
 } from "../src/providers/index.mjs";
@@ -67,6 +68,7 @@ test("live provider parses RFQ, quotes and negotiation JSON", async () => {
       LLM_BASE_URL: "https://api.example.com/v1",
       LLM_API_KEY: "test-key",
       LLM_MODEL: "hy4-flash",
+      LLM_STREAM: "false",
     },
     fetchImpl,
   });
@@ -77,12 +79,14 @@ test("live provider parses RFQ, quotes and negotiation JSON", async () => {
   assert.equal((await provider.negotiate(rfq, quotes[1], [])).counterQuote.unitPriceUsd, 11.1);
   assert.equal(lastRequest.url, "https://api.example.com/v1/chat/completions");
   assert.equal(lastRequest.body.model, "hy4-flash");
+  assert.equal(lastRequest.body.thinking.type, "disabled");
+  assert.equal(lastRequest.body.reasoning_effort, "no_think");
 });
 
 test("live provider strips markdown fences", async () => {
   const provider = createProvider({
     mode: "live",
-    env: { LLM_BASE_URL: "https://api.example.com/v1", LLM_API_KEY: "k" },
+    env: { LLM_BASE_URL: "https://api.example.com/v1", LLM_API_KEY: "k", LLM_STREAM: "false" },
     fetchImpl: async () => chatResponse("```json\n" + JSON.stringify(rfq) + "\n```"),
   });
   assert.deepEqual(await provider.parseRfq("buyer"), rfq);
@@ -91,14 +95,14 @@ test("live provider strips markdown fences", async () => {
 test("invalid JSON and HTTP errors surface, with no fallback", async () => {
   const badJson = createProvider({
     mode: "live",
-    env: { LLM_BASE_URL: "https://api.example.com/v1", LLM_API_KEY: "k" },
+    env: { LLM_BASE_URL: "https://api.example.com/v1", LLM_API_KEY: "k", LLM_STREAM: "false" },
     fetchImpl: async () => chatResponse("not json at all"),
   });
   await assert.rejects(() => badJson.parseRfq("buyer"), ProviderError);
 
   const http500 = createProvider({
     mode: "live",
-    env: { LLM_BASE_URL: "https://api.example.com/v1", LLM_API_KEY: "k" },
+    env: { LLM_BASE_URL: "https://api.example.com/v1", LLM_API_KEY: "k", LLM_STREAM: "false" },
     fetchImpl: async () => fakeResponse({ error: "boom" }, { ok: false, status: 500 }),
   });
   await assert.rejects(
@@ -108,10 +112,26 @@ test("invalid JSON and HTTP errors surface, with no fallback", async () => {
 
   const network = createProvider({
     mode: "live",
-    env: { LLM_BASE_URL: "https://api.example.com/v1", LLM_API_KEY: "k" },
+    env: { LLM_BASE_URL: "https://api.example.com/v1", LLM_API_KEY: "k", LLM_STREAM: "false" },
     fetchImpl: async () => {
       throw new Error("network down");
     },
   });
   await assert.rejects(() => network.parseRfq("buyer"), /LLM request failed/);
+});
+
+test("streaming provider assembles SSE content", async () => {
+  const sse = new Response(
+    'data: {"choices":[{"delta":{"content":"{\\"ok\\":true}"}}]}\n\n' +
+      'data: {"choices":[{"delta":{"content":""}}]}\n\n' +
+      "data: [DONE]\n\n",
+    { status: 200, headers: { "content-type": "text/event-stream" } },
+  );
+  const provider = new HttpProvider({
+    baseUrl: "https://api.example.com/v1",
+    apiKey: "k",
+    stream: true,
+    fetchImpl: async () => sse,
+  });
+  assert.deepEqual(await provider.chatJson({ system: "s", user: "u" }), { ok: true });
 });

@@ -46,10 +46,15 @@ export LLM_MODE=live
 export LLM_BASE_URL=https://your-gateway.example/v1
 export LLM_API_KEY=...          # never commit
 export LLM_MODEL=hy4-flash
-node agent/src/cli.mjs --input agent/fixtures/buyer-request.txt --pretty
+export LLM_STREAM=true
+export LLM_REASONING_EFFORT=no_think
+export LLM_MAX_TOKENS=8000
+export LLM_TIMEOUT_MS=180000
+export LLM_THINKING=disabled
+node agent/src/cli.mjs --input agent/fixtures/buyer-request-ncm.txt --pretty
 ```
 
-The CLI loads the repository-root `.env` (ignored by git) and lets existing environment variables win. `LLM_JSON_MODE=false` disables `response_format: json_object` if the gateway does not support it.
+The CLI loads the repository-root `.env` (ignored by git) and lets existing environment variables win. `LLM_JSON_MODE=false` disables `response_format: json_object` if the gateway does not support it. `LLM_THINKING=disabled` (default) and `LLM_REASONING_EFFORT=no_think` turn off `hy4-flash` deep thinking; `LLM_THINKING=none` omits the field for gateways that reject it. `LLM_STREAM=true` uses SSE so a slow upstream does not hit the gateway's 60s non-streaming timeout. `LLM_MAX_TOKENS=8000` leaves room for the JSON answer. These are inference settings, not a rule-engine fallback. The live sample was produced through the user's `winetoken` gateway; see `agent/examples/live-sample-output.json`.
 
 ## Landed-cost model
 
@@ -98,15 +103,19 @@ agent/
 │   ├── env.mjs                 # minimal .env loader
 │   └── providers/
 │       ├── mock.mjs            # fixture provider
-│       ├── http.mjs            # OpenAI-compatible provider
+│       ├── http.mjs            # streaming OpenAI-compatible provider
 │       └── index.mjs           # provider factory, no fallback
 ├── fixtures/
 │   ├── buyer-request.txt
+│   ├── buyer-request-ncm.txt
 │   ├── rfq.json
 │   ├── quotes.json
 │   ├── negotiation.json
 │   └── tax-profile.json
-└── test/                       # 22 node:test tests
+├── examples/
+│   ├── sample-output.json      # mock sample
+│   └── live-sample-output.json # hy4-flash live sample
+└── test/                       # 23 node:test tests
 ```
 
 ## Tests
