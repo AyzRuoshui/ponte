@@ -1,0 +1,32 @@
+{
+  "name": "Ponte Trade",
+  "chainId": 421614,
+  "network": "Arbitrum Sepolia",
+  "rpc": "https://sepolia-rollup.arbitrum.io/rpc",
+  "deployedAt": "2026-12-07",
+  "deployer": "0x02CfA847e11BCd77615F5a948E61926999b1780d",
+  "owner": "0x02CfA847e11BCd77615F5a948E61926999b1780d",
+  "attestor": "0x02CfA847e11BCd77615F5a948E61926999b1780d",
+  "feeRecipient": "0x02CfA847e11BCd77615F5a948E61926999b1780d",
+  "contracts": {
+    "MockUSDG": {
+      "address": "0xB612Cd7928cE346A3803AC6D04C50361271E85Ca",
+      "txHash": "0xdb7e9a7032a2af008241ada5666b54fbf942e53b7748be881790896115df7598",
+      "blockNumber": 335542196
+    },
+    "SupplierRegistry": {
+      "address": "0xe678103b7D8a3d6947FdcafC86fb855FC5e92563",
+      "txHash": "0x8d21beeb118690a48506a88d78f480e02c7d3e2c3c641322fbbf6fa4b240fb43",
+      "blockNumber": 335542204
+    },
+    "TradeEscrow": {
+      "address": "0xe87257A688EB7B66908230710945681b5D1ff65d",
+      "txHash": "0xc8126854226523a845483bbb91779a50950f69feca9d36c07da9e0645344e5cc",
+      "blockNumber": 335542212
+    }
+  },
+  "operatorRegistration": {
+    "txHash": "0x8667104a8cc56adbd6154debd1811ee236afcd4499acec2633bc502493a28ae6",
+    "blockNumber": 335542220
+  }
+}

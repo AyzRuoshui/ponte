@@ -4,7 +4,7 @@
 
 > External name: **Ponte Trade** (Portuguese "ponte" = bridge). The repository and Solidity contracts keep the short name `Ponte`.
 >
-> Status: **M2 — agent core**. Contracts v1: 72 tests. Agent: 22 tests, mock RFQ → 3 quotes → landed cost → one negotiation round → draft PO. A dedicated Sepolia deploy wallet has been generated and is awaiting testnet ETH; no contract has been deployed yet. Frontend and demo are M4 work.
+> Status: **M2 — agent core + Sepolia deployment**. Contracts v1 are deployed on Arbitrum Sepolia (addresses below); 72 contract tests and 22 agent tests pass. Agent: mock RFQ → 3 quotes → landed cost → one negotiation round → draft PO. Frontend and demo are M4 work.
 
 ## Problem
 
@@ -143,19 +143,22 @@ source .env
 forge script script/Deploy.s.sol:Deploy \
   --rpc-url "$ARBITRUM_SEPOLIA_RPC_URL" \
   --broadcast \
-  --verify
+  --slow
 ```
 
-The script refuses to run unless `block.chainid` is `421614` (Arbitrum Sepolia) or `31337` (local anvil). It deploys `MockUSDG` unless `USDG_ADDRESS` is set, then `SupplierRegistry` and `TradeEscrow`, and registers the escrow as a bond operator.
+The script refuses to run unless `block.chainid` is `421614` (Arbitrum Sepolia) or `31337` (local anvil). It deploys `MockUSDG` unless `USDG_ADDRESS` is set, then `SupplierRegistry` and `TradeEscrow`, and registers the escrow as a bond operator. Add `--verify` after setting `ARBISCAN_API_KEY`.
 
-After deployment, record the addresses here and in the HackQuest submission:
+### Live deployment (Arbitrum Sepolia, 421614)
 
-```
-Arbitrum Sepolia (421614)
-  MockUSDG:        TBD
-  SupplierRegistry: TBD
-  TradeEscrow:      TBD
-```
+Deployer/owner/attestor for the MVP: `0x02CfA847e11BCd77615F5a948E61926999b1780d`.
+
+| Contract | Address | Deployment tx |
+| --- | --- | --- |
+| `MockUSDG` | `0xB612Cd7928cE346A3803AC6D04C50361271E85Ca` | [0xdb7e9a…7598](https://sepolia.arbiscan.io/tx/0xdb7e9a7032a2af008241ada5666b54fbf942e53b7748be881790896115df7598) |
+| `SupplierRegistry` | `0xe678103b7D8a3d6947FdcafC86fb855FC5e92563` | [0x8d21be…fb43](https://sepolia.arbiscan.io/tx/0x8d21beeb118690a48506a88d78f480e02c7d3e2c3c641322fbbf6fa4b240fb43) |
+| `TradeEscrow` | `0xe87257A688EB7B66908230710945681b5D1ff65d` | [0xc81268…e5cc](https://sepolia.arbiscan.io/tx/0xc8126854226523a845483bbb91779a50950f69feca9d36c07da9e0645344e5cc) |
+
+Operator registration tx: [0x866710…8ae6](https://sepolia.arbiscan.io/tx/0x8667104a8cc56adbd6154debd1811ee236afcd4499acec2633bc502493a28ae6). On-chain checks: `MockUSDG.decimals() == 6`, `SupplierRegistry.escrowOperators(TradeEscrow) == true`, `TradeEscrow.registry() == SupplierRegistry`, `TradeEscrow.attestor() == deployer`, `TradeEscrow.feeBps() == 100`.
 
 ## EIP-712 attestation
 

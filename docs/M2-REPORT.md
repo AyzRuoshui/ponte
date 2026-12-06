@@ -34,12 +34,26 @@
 - 示例输出：`agent/examples/sample-output.json`
 - GitHub：https://github.com/AyzRuoshui/ponte
 
+## Sepolia 部署（2026-12-07）
+
+部署钱包：`0x02CfA847e11BCd77615F5a948E61926999b1780d`（余额 0.035 → 0.034857 ETH）。
+链：Arbitrum Sepolia（421614）。部署与 operator 注册交易全部 `status=1`。
+
+| 合约 | 地址 | 部署交易 |
+| --- | --- | --- |
+| `MockUSDG` | `0xB612Cd7928cE346A3803AC6D04C50361271E85Ca` | https://sepolia.arbiscan.io/tx/0xdb7e9a7032a2af008241ada5666b54fbf942e53b7748be881790896115df7598 |
+| `SupplierRegistry` | `0xe678103b7D8a3d6947FdcafC86fb855FC5e92563` | https://sepolia.arbiscan.io/tx/0x8d21beeb118690a48506a88d78f480e02c7d3e2c3c641322fbbf6fa4b240fb43 |
+| `TradeEscrow` | `0xe87257A688EB7B66908230710945681b5D1ff65d` | https://sepolia.arbiscan.io/tx/0xc8126854226523a845483bbb91779a50950f69feca9d36c07da9e0645344e5cc |
+
+Operator 注册：https://sepolia.arbiscan.io/tx/0x8667104a8cc56adbd6154debd1811ee236afcd4499acec2633bc502493a28ae6
+部署记录：`deployments/arbitrum-sepolia.json`
+
 ## 卡点
 
-1. **Sepolia 部署仍等测试币**：部署钱包 `0x02CfA847e11BCd77615F5a948E61926999b1780d` 已生成，当前余额 0；你领水后我确认到账再部署，不花真金。
-2. **Live LLM 未接**：按约定 M3 给站内 key；当前 mock 测试不依赖 key。Live adapter 已写好，但未对真实网关做联调。
-3. **税模型是 fixture**：NCM `9405.11.00` 的 II/IPI/ICMS/AFRMM 等是演示参数，不是税务建议；真实采购前需报关行确认。
-4. **无真实供应商/货代 API**：M2 是 mock 流水线，报价与单据均为 fixture。
+1. **Live LLM 未接**：按约定 M3 给站内 key；当前 mock 测试不依赖 key。Live adapter 已写好，但未对真实网关做联调。
+2. **税模型是 fixture**：NCM `9405.11.00` 的 II/IPI/ICMS/AFRMM 等是演示参数，不是税务建议；真实采购前需报关行确认。
+3. **无真实供应商/货代 API**：M2 是 mock 流水线，报价与单据均为 fixture。
+4. **合约尚未在 Arbiscan 验证源码**：部署已成功，源码验证放到 M6（需要 Arbiscan API key 或 Sourcify）。
 
 ## 下一步（M3）
 

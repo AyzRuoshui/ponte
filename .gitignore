@@ -3,6 +3,7 @@ out/
 cache/
 broadcast/
 deployments/*.json
+!deployments/arbitrum-sepolia.json
 
 # Env
 .env
