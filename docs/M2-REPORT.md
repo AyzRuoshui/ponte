@@ -1,4 +1,4 @@
-# Ponte — M2 交账（Agent 核心流水线）
+# Ponte Trade — M2 交账（Agent 核心流水线）
 
 日期：2026-12-07（早于排期 2027-01-07）
 仓库：https://github.com/AyzRuoshui/ponte

@@ -1,4 +1,4 @@
-# Ponte Agent (M2)
+# Ponte Trade Agent (M2)
 
 The M2 agent turns a Brazilian buyer's natural-language request into a draft purchase order:
 

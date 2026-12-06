@@ -1,4 +1,4 @@
-# Ponte Protocol Specification (v1)
+# Ponte Trade Protocol Specification (v1)
 
 Status: M1 draft. Contracts: `TradeEscrow`, `SupplierRegistry`, `MockUSDG`.
 

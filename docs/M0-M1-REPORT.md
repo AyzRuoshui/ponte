@@ -1,4 +1,4 @@
-# Ponte — M0 / M1 交账
+# Ponte Trade — M0 / M1 交账
 
 日期：2026-12-06（提前于排期）
 仓库：https://github.com/AyzRuoshui/ponte

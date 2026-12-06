@@ -1,4 +1,4 @@
-# Ponte Threat Model (v1)
+# Ponte Trade Threat Model (v1)
 
 Scope: `TradeEscrow`, `SupplierRegistry`, `MockUSDG`, the deploy script, and the off-chain attestor key. The frontend and AI agent are M2+ and are covered only where they touch on-chain authority.
 

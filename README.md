@@ -1,8 +1,8 @@
-# Ponte
+# Ponte Trade
 
-**Ponte** is an AI-assisted, milestone-based trade escrow for Brazilian SMBs importing physical goods from China. It runs on Arbitrum and settles in a 6-decimal stablecoin (USDG on Arbitrum One, `MockUSDG` on Arbitrum Sepolia).
+**Ponte Trade** is an AI-assisted, milestone-based trade escrow for Brazilian SMBs importing physical goods from China. It runs on Arbitrum and settles in a 6-decimal stablecoin (USDG on Arbitrum One, `MockUSDG` on Arbitrum Sepolia).
 
-> Working name: **Ponte** (Portuguese for "bridge"). For external disambiguation, use **Ponte Trade**.
+> External name: **Ponte Trade** (Portuguese "ponte" = bridge). The repository and Solidity contracts keep the short name `Ponte`.
 >
 > Status: **M2 — agent core**. Contracts v1: 72 tests. Agent: 22 tests, mock RFQ → 3 quotes → landed cost → one negotiation round → draft PO. A dedicated Sepolia deploy wallet has been generated and is awaiting testnet ETH; no contract has been deployed yet. Frontend and demo are M4 work.
 
