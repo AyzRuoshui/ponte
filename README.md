@@ -4,7 +4,7 @@
 
 > External name: **Ponte Trade** (Portuguese "ponte" = bridge). The repository and Solidity contracts keep the short name `Ponte`.
 >
-> Status: **M3-B — NCM gate, dispute module, attestation service, canonical document bundle**. Contracts v1 are deployed on Arbitrum Sepolia (addresses below); the M3-B `DisputeModule` is implemented and tested locally but not deployed. **83 contract tests** and **44 agent tests** pass. Agent runs the mock pipeline or the live `hy4-flash` pipeline (streaming, no rule-engine fallback): RFQ → NCM recommendation/human confirmation when missing → 3 quotes → landed cost → one negotiation round → draft PO → bundle. Frontend and demo are M4 work.
+> Status: **M4 — `DisputeModule` deployed on Arbitrum Sepolia, live demo recorded, submission package complete**. Four contracts are live on Arbitrum Sepolia (addresses below); the module is bound to `TradeEscrow` and verified on Sourcify (`exact_match`). **83 contract tests** and **44 agent tests** pass. Agent runs the mock pipeline or the live `hy4-flash` pipeline (streaming, no rule-engine fallback): RFQ → NCM recommendation/human confirmation when missing → 3 quotes → landed cost → one negotiation round → draft PO → bundle. The demo website was dropped from M4 scope; the demo is a recorded live run.
 
 ## Problem
 
@@ -48,7 +48,7 @@ Ponte narrows the scope to one flow: **a purchase order for physical goods, fund
        ▼                                              │
 ┌──────────────┐                              ┌────────────────┐
 │ Supplier (CN)│ ◄──────── documents ──────── │ DisputeModule  │
-└──────────────┘                              │  (M3-B)        │
+└──────────────┘                              │  (M4 · live)   │
                                               └────────────────┘
 ```
 
@@ -83,7 +83,12 @@ ponte/
 │   ├── M0-M1-REPORT.md         # milestone report
 │   ├── M2-REPORT.md
 │   ├── M3-REPORT.md
-│   └── M3B-REPORT.md           # NCM gate, dispute module, attestation, bundle
+│   ├── M3B-REPORT.md           # NCM gate, dispute module, attestation, bundle
+│   ├── M4-REPORT.md            # deployment, live demo, submission package
+│   └── demo/
+│       ├── ponte-m4-demo.mp4   # 66.8s live-run demo
+│       ├── sepolia-overview.html / .png
+│       └── sepolia-addresses.png
 ├── foundry.toml
 └── remappings.txt
 ```
@@ -108,7 +113,7 @@ Key parameters (all bounded by the owner):
 | Minimum attestation confidence | 80 | 0–100 |
 | Max trade amount | 1,000,000 USDG | > 0 |
 
-## Agent (M3-B)
+## Agent (M4)
 
 The agent lives in `agent/` and is a Node.js service. The mock pipeline is fixture-driven; the attestation service uses `viem`.
 
@@ -167,10 +172,37 @@ Deployer/owner/attestor for the MVP: `0x02CfA847e11BCd77615F5a948E61926999b1780d
 | `MockUSDG` | `0xB612Cd7928cE346A3803AC6D04C50361271E85Ca` | [0xdb7e9a…7598](https://sepolia.arbiscan.io/tx/0xdb7e9a7032a2af008241ada5666b54fbf942e53b7748be881790896115df7598) |
 | `SupplierRegistry` | `0xe678103b7D8a3d6947FdcafC86fb855FC5e92563` | [0x8d21be…fb43](https://sepolia.arbiscan.io/tx/0x8d21beeb118690a48506a88d78f480e02c7d3e2c3c641322fbbf6fa4b240fb43) |
 | `TradeEscrow` | `0xe87257A688EB7B66908230710945681b5D1ff65d` | [0xc81268…e5cc](https://sepolia.arbiscan.io/tx/0xc8126854226523a845483bbb91779a50950f69feca9d36c07da9e0645344e5cc) |
+| `DisputeModule` | `0xc7149eB5294708423d345c1e4f2870C0F8C1120c` | [0xd79d65…2d57](https://sepolia.arbiscan.io/tx/0xd79d6591e19f475b4a29f8b1889711d31972adeae12dc3e957d46598e1692d57) |
 
-Operator registration tx: [0x866710…8ae6](https://sepolia.arbiscan.io/tx/0x8667104a8cc56adbd6154debd1811ee236afcd4499acec2633bc502493a28ae6). On-chain checks: `MockUSDG.decimals() == 6`, `SupplierRegistry.escrowOperators(TradeEscrow) == true`, `TradeEscrow.registry() == SupplierRegistry`, `TradeEscrow.attestor() == deployer`, `TradeEscrow.feeBps() == 100`.
+Operator registration tx: [0x866710…8ae6](https://sepolia.arbiscan.io/tx/0x8667104a8cc56adbd6154debd1811ee236afcd4499acec2633bc502493a28ae6). `setDisputeModule` tx: [0x3b7786…9606](https://sepolia.arbiscan.io/tx/0x3b77866912cb8a6e4f38239c21109d1d70c70ae1d3a7a8df4152228e4e699606). On-chain checks: `MockUSDG.decimals() == 6`, `SupplierRegistry.escrowOperators(TradeEscrow) == true`, `TradeEscrow.registry() == SupplierRegistry`, `TradeEscrow.attestor() == deployer`, `TradeEscrow.feeBps() == 100`, `TradeEscrow.disputeModule() == DisputeModule`, `DisputeModule.owner() == deployer`, `DisputeModule.escrow() == TradeEscrow`, `DisputeModule.challengePeriod() == 86400`.
 
-Source verification (Sourcify, `exact_match` for creation and runtime bytecode): [MockUSDG](https://repo.sourcify.dev/contracts/full_match/421614/0xB612Cd7928cE346A3803AC6D04C50361271E85Ca/) · [SupplierRegistry](https://repo.sourcify.dev/contracts/full_match/421614/0xe678103b7D8a3d6947FdcafC86fb855FC5e92563/) · [TradeEscrow](https://repo.sourcify.dev/contracts/full_match/421614/0xe87257A688EB7B66908230710945681b5D1ff65d/). Full record: [`deployments/arbitrum-sepolia.json`](deployments/arbitrum-sepolia.json).
+Source verification (Sourcify, `exact_match` for creation and runtime bytecode): [MockUSDG](https://repo.sourcify.dev/contracts/full_match/421614/0xB612Cd7928cE346A3803AC6D04C50361271E85Ca/) · [SupplierRegistry](https://repo.sourcify.dev/contracts/full_match/421614/0xe678103b7D8a3d6947FdcafC86fb855FC5e92563/) · [TradeEscrow](https://repo.sourcify.dev/contracts/full_match/421614/0xe87257A688EB7B66908230710945681b5D1ff65d/) · [DisputeModule](https://repo.sourcify.dev/contracts/full_match/421614/0xc7149eB5294708423d345c1e4f2870C0F8C1120c/). Full record: [`deployments/arbitrum-sepolia.json`](deployments/arbitrum-sepolia.json).
+
+### Deploy `DisputeModule` (existing escrow)
+
+The script deploys the module and calls `TradeEscrow.setDisputeModule` in the same broadcast. `DISPUTE_ARBITRATOR` and `DISPUTE_APPEAL_ARBITRATOR` default to the broadcaster; `DISPUTE_CHALLENGE_PERIOD` defaults to `86400`.
+
+```bash
+source .env
+forge script script/DeployDisputeModule.s.sol:DeployDisputeModule \
+  --rpc-url "$ARBITRUM_SEPOLIA_RPC_URL" \
+  --broadcast --slow
+```
+
+It refuses any chain other than Arbitrum Sepolia (`421614`) or local anvil (`31337`).
+
+## M4 live demo
+
+[![M4 demo](docs/demo/sepolia-addresses.png)](docs/demo/ponte-m4-demo.mp4)
+
+- Video: [`docs/demo/ponte-m4-demo.mp4`](docs/demo/ponte-m4-demo.mp4) — 66.8s, 1280×720, H.264. It is a terminal replay of the recorded live run (output condensed for readability) plus the Sepolia contract overview and the real Sourcify `DisputeModule` page.
+- Four-contract overview: [`docs/demo/sepolia-overview.html`](docs/demo/sepolia-overview.html) / [`sepolia-overview.png`](docs/demo/sepolia-overview.png).
+- Sourcify proof: [`docs/demo/sourcify-dispute-module.png`](docs/demo/sourcify-dispute-module.png) (`Exact Match`, module address, deploy tx/block).
+- Live run artifacts: [`m4-live-await.json`](agent/examples/m4-live-await.json), [`m4-live-output.json`](agent/examples/m4-live-output.json), [`m4-live-bundle.json`](agent/examples/m4-live-bundle.json), [`m4-live-verify.json`](agent/examples/m4-live-verify.json).
+
+Flow shown: missing NCM → `AWAITING_NCM_CONFIRMATION` with three candidates → human confirms `9405.42.00` → three quotes → landed-cost ranking → one accepted negotiation (`Q-LED60-SZ-003-R1`, US$11.50) → `PONTE-PO-20261206-001` (US$5,750, 30/60/10, US$575 bond) → `verify-bundle` returns `valid: true`. The bundle hashes are `termsHash 0x0fc7d46b…0790` and `bundleHash 0xd4b1e7b1…6ef5`.
+
+The recording environment could not render Arbiscan (Cloudflare 403) or Blockscout (503); the video therefore shows the real Sourcify page for the module and a locally rendered four-contract dashboard. It does not fabricate an explorer screenshot. Attestation stays on `127.0.0.1`; no public endpoint is deployed.
 
 ## EIP-712 attestation
 
@@ -202,18 +234,26 @@ The off-chain signer/verifier is `agent/src/attestation.mjs`; `agent/src/attesta
 
 See `docs/THREAT_MODEL.md` for the full list.
 
+## Milestone reports
+
+- [M0–M1](docs/M0-M1-REPORT.md) — repo, contracts v1, tests, deploy script
+- [M2](docs/M2-REPORT.md) — agent RFQ / quotes / landed cost / PO
+- [M3](docs/M3-REPORT.md) — attestation / escrow lifecycle
+- [M3-B](docs/M3B-REPORT.md) — NCM gate, `DisputeModule`, attestation service, bundle
+- [M4](docs/M4-REPORT.md) — Sepolia deployment, live demo, submission package
+
 ## Roadmap
 
 | Milestone | Scope | Date |
 | --- | --- | --- |
-| M0 | Repo, tooling, name check, architecture | 2026-12-08 |
-| M1 | Contracts v1, tests, deploy script, docs | 2026-12-24 |
-| M2 | Agent RFQ/quote/PO + document pipeline | 2027-01-07 |
-| M3 | Agent attestation signing + dispute module | 2027-01-21 |
-| M4 | Frontend + demo deployment on own server | 2027-02-04 |
-| M5 | End-to-end demo, video, README polish | 2027-02-14 |
-| M6 | Security review, submission package | 2027-02-24 |
-| Submit | HackQuest submission | 2027-02-25 |
+| M0 | Repo, tooling, name check, architecture | Done |
+| M1 | Contracts v1, tests, deploy script, docs | Done |
+| M2 | Agent RFQ/quote/PO + document pipeline | Done |
+| M3 | Agent attestation signing + dispute module | Done |
+| M4 | `DisputeModule` Sepolia deploy + live demo + submission package (no frontend) | 2026-12-07 |
+| M5 | Post-hackathon hardening: multi-arbitrator, operator runbooks, public testnet | TBD |
+| M6 | Security review and production readiness | TBD |
+| Submit | HackQuest submission | 2026-12-08 |
 
 ## License
 

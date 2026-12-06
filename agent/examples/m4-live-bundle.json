@@ -1,0 +1,293 @@
+{
+  "version": "1.0",
+  "createdAt": "2026-12-06T22:22:53.351Z",
+  "rfq": {
+    "rfqId": "RFQ-LED-60X60-40W-SP-001",
+    "buyer": {
+      "company": "Não informado",
+      "contactName": "Não informado",
+      "destinationCity": "São Paulo",
+      "destinationState": "São Paulo",
+      "destinationCountry": "BR"
+    },
+    "product": {
+      "name": "Painel de LED 60x60 40W",
+      "description": "Painéis de LED 60x60, 40W, 3000K, IP20, com certificação CE e RoHS.",
+      "ncm": "9405.42.00",
+      "quantity": 500,
+      "unit": "un",
+      "targetUnitPriceUsd": 12.5,
+      "specs": [
+        "60x60",
+        "40W",
+        "3000K",
+        "IP20"
+      ]
+    },
+    "trade": {
+      "incoterm": "FOB Shenzhen",
+      "originPort": "Shenzhen",
+      "destinationPort": "São Paulo",
+      "requestedDeliveryDays": 45,
+      "paymentTerms": "30/60/10",
+      "currency": "USD"
+    },
+    "compliance": [
+      "CE",
+      "RoHS"
+    ],
+    "notes": "NCM não informado pelo comprador; placeholder 00000000 usado apenas para preencher o campo obrigatório do schema. O comprador solicitou recomendação de NCM para confirmação antes do cálculo do custo final. Empresa e contato não informados; placeholders de exibição usados.",
+    "ncmConfirmation": {
+      "code": "9405.42.00",
+      "rationale": "Painel luminário de LED para instalação fixa, 40W, 3000K, IP20; descrição compatível com luminária elétrica de LED.",
+      "confidence": 0.82,
+      "evidence": "NCM 9405.42.00 corresponde a luminárias e aparelhos de iluminação elétricos de LED, conforme estrutura da Nomenclatura Comum do Mercosul.",
+      "selectedFromCandidates": true,
+      "confirmedBy": "human",
+      "confirmedAt": "2026-12-06T22:22:53.351Z",
+      "disclaimer": "NCM classification must be confirmed by a Brazilian customs broker before filing."
+    }
+  },
+  "quotes": [
+    {
+      "quoteId": "Q-LED60-SZ-001",
+      "supplier": {
+        "name": "Shenzhen BrightLite Lighting Co., Ltd.",
+        "country": "CN",
+        "city": "Shenzhen",
+        "years": 8,
+        "rating": 4.6
+      },
+      "unitPriceUsd": 12.35,
+      "moq": 200,
+      "quantity": 500,
+      "leadTimeDays": 25,
+      "freightUsd": 0,
+      "insuranceUsd": 0,
+      "originChargesUsd": 85,
+      "paymentTerms": "30% deposit by T/T, 60% against B/L copy, 10% after delivery; FOB Shenzhen",
+      "validityDays": 15,
+      "incoterm": "FOB Shenzhen",
+      "notes": "Quoted for 500 units of LED panel 60x60, 40W, 3000K, IP20. CE and RoHS documents can be provided upon request. NCM 9405.42.00 should be confirmed by buyer's customs broker before import filing."
+    },
+    {
+      "quoteId": "Q-LED60-SZ-002",
+      "supplier": {
+        "name": "Shenzhen Lumitek Optoelectronics Ltd.",
+        "country": "CN",
+        "city": "Shenzhen",
+        "years": 12,
+        "rating": 4.8
+      },
+      "unitPriceUsd": 12.9,
+      "moq": 300,
+      "quantity": 500,
+      "leadTimeDays": 30,
+      "freightUsd": 0,
+      "insuranceUsd": 0,
+      "originChargesUsd": 120,
+      "paymentTerms": "30/60/10 by T/T; 30% deposit, 60% before shipment after inspection, 10% against B/L copy",
+      "validityDays": 20,
+      "incoterm": "FOB Shenzhen",
+      "notes": "Price includes standard export carton packing for 500 units. Documentation such as commercial invoice, packing list and B/L can be issued; CE/RoHS compliance statements available as requested. Buyer to confirm NCM 9405.42.00 locally."
+    },
+    {
+      "quoteId": "Q-LED60-SZ-003",
+      "supplier": {
+        "name": "Shenzhen Everbright LED Manufacturing Co.",
+        "country": "CN",
+        "city": "Shenzhen",
+        "years": 5,
+        "rating": 4.3
+      },
+      "unitPriceUsd": 11.98,
+      "moq": 500,
+      "quantity": 500,
+      "leadTimeDays": 38,
+      "freightUsd": 0,
+      "insuranceUsd": 0,
+      "originChargesUsd": 65,
+      "paymentTerms": "30% T/T deposit, 60% T/T before shipment, 10% T/T against B/L copy",
+      "validityDays": 10,
+      "incoterm": "FOB Shenzhen",
+      "notes": "MOQ is exactly 500 units, suitable for this RFQ. Price is for 60x60 40W 3000K IP20 panels. CE and RoHS documents can be provided per RFQ requirement. NCM classification to be confirmed by Brazilian customs broker prior to customs clearance."
+    }
+  ],
+  "negotiation": {
+    "message": "Prezados, obrigado pela proposta Q-LED60-SZ-003. A Ponte Trade solicita uma revisão comercial para fechamento imediato de 500 unidades: podemos considerar reduzir o preço unitário de USD 11,98 para USD 11,50? Como alternativa, pedimos evaluar um depósito menor, de 20%, ou prazo de entrega reduzido para 32 dias, mantendo todas as demais condições, especificações, NCM 9405.42.00 e destino São Paulo/SP inalterados. Aguardamos sua melhor revisão.",
+    "counterQuote": {
+      "quoteId": "Q-LED60-SZ-003-R1",
+      "supplier": {
+        "name": "Shenzhen Everbright LED Manufacturing Co.",
+        "country": "CN",
+        "city": "Shenzhen",
+        "years": 5,
+        "rating": 4.3
+      },
+      "unitPriceUsd": 11.5,
+      "moq": 500,
+      "quantity": 500,
+      "leadTimeDays": 38,
+      "freightUsd": 0,
+      "insuranceUsd": 0,
+      "originChargesUsd": 65,
+      "paymentTerms": "30% T/T deposit, 60% T/T before shipment, 10% T/T against B/L copy",
+      "validityDays": 10,
+      "incoterm": "FOB Shenzhen",
+      "notes": "Price revised to USD 11.50/unit for 500 units of Painel de LED 60x60 40W 3000K IP20. CE and RoHS documents can be provided per RFQ requirement. Quantity, product, NCM 9405.42.00, destination São Paulo/SP and incoterm FOB Shenzhen unchanged. NCM classification to be confirmed by Brazilian customs broker prior to customs clearance."
+    },
+    "accepted": true,
+    "originalQuoteId": "Q-LED60-SZ-003",
+    "finalQuoteId": "Q-LED60-SZ-003-R1"
+  },
+  "po": {
+    "poNumber": "PONTE-PO-20261206-001",
+    "createdAt": "2026-12-06T22:22:53.351Z",
+    "status": "DRAFT",
+    "rfqId": "RFQ-LED-60X60-40W-SP-001",
+    "buyer": {
+      "company": "Não informado",
+      "contactName": "Não informado",
+      "destinationCity": "São Paulo",
+      "destinationState": "São Paulo",
+      "destinationCountry": "BR"
+    },
+    "supplier": {
+      "name": "Shenzhen Everbright LED Manufacturing Co.",
+      "country": "CN",
+      "city": "Shenzhen",
+      "rating": 4.3
+    },
+    "product": {
+      "name": "Painel de LED 60x60 40W",
+      "description": "Painéis de LED 60x60, 40W, 3000K, IP20, com certificação CE e RoHS.",
+      "ncm": "9405.42.00",
+      "quantity": 500,
+      "unit": "un",
+      "specs": [
+        "60x60",
+        "40W",
+        "3000K",
+        "IP20"
+      ]
+    },
+    "quantity": 500,
+    "unitPriceUsd": 11.5,
+    "totalUsd": 5750,
+    "incoterm": "FOB Shenzhen",
+    "originPort": "Shenzhen",
+    "destinationPort": "São Paulo",
+    "leadTimeDays": 38,
+    "paymentTerms": "30% deposit / 60% against B/L copy / 10% on arrival",
+    "milestones": [
+      {
+        "key": "deposit",
+        "label": "Deposit",
+        "bps": 3000,
+        "amountUsd": 1725
+      },
+      {
+        "key": "bill-of-lading",
+        "label": "Against B/L copy",
+        "bps": 6000,
+        "amountUsd": 3450
+      },
+      {
+        "key": "arrival",
+        "label": "On arrival",
+        "bps": 1000,
+        "amountUsd": 575
+      }
+    ],
+    "supplierBondUsd": 575,
+    "supplierBondBps": 1000,
+    "landedCost": {
+      "totalUsd": 9281.69,
+      "totalBrl": 50306.75,
+      "landedUnitUsd": 18.56,
+      "fxUsdBrl": 5.42
+    },
+    "terms": {
+      "poNumber": "PONTE-PO-20261206-001",
+      "rfqId": "RFQ-LED-60X60-40W-SP-001",
+      "buyer": {
+        "company": "Não informado",
+        "destinationCity": "São Paulo",
+        "destinationState": "São Paulo",
+        "destinationCountry": "BR"
+      },
+      "supplier": {
+        "name": "Shenzhen Everbright LED Manufacturing Co.",
+        "country": "CN",
+        "city": "Shenzhen"
+      },
+      "product": {
+        "name": "Painel de LED 60x60 40W",
+        "ncm": "9405.42.00",
+        "quantity": 500,
+        "unit": "un",
+        "specs": [
+          "60x60",
+          "40W",
+          "3000K",
+          "IP20"
+        ]
+      },
+      "unitPriceUsd": 11.5,
+      "totalUsd": 5750,
+      "incoterm": "FOB Shenzhen",
+      "originPort": "Shenzhen",
+      "destinationPort": "São Paulo",
+      "leadTimeDays": 38,
+      "paymentTerms": "30% deposit / 60% against B/L copy / 10% on arrival",
+      "milestonesBps": [
+        3000,
+        6000,
+        1000
+      ],
+      "supplierBondBps": 1000,
+      "currency": "USD",
+      "generatedBy": "ponte-agent-m2"
+    },
+    "termsHash": "0x0fc7d46b1836abc61ecfbe3f4a3b563111e40a26150c0b727bd4a7b468110790",
+    "termsUri": "ipfs://0fc7d46b1836abc61ecfbe3f4a3b563111e40a26150c0b727bd4a7b468110790",
+    "onchain": {
+      "chainId": 421614,
+      "escrow": null,
+      "txHash": null
+    },
+    "notes": [
+      "Draft generated by the Ponte M2 mock pipeline.",
+      "Terms hash is SHA-256 over canonical JSON; on-chain use will switch to the escrow's termsHash convention.",
+      "Supplier bond and escrow addresses are wired in M3/M4."
+    ]
+  },
+  "milestones": [
+    {
+      "index": 0,
+      "key": "deposit",
+      "label": "Deposit",
+      "bps": 3000,
+      "amountUsd": 1725,
+      "status": "PENDING"
+    },
+    {
+      "index": 1,
+      "key": "bill-of-lading",
+      "label": "Against B/L copy",
+      "bps": 6000,
+      "amountUsd": 3450,
+      "status": "PENDING"
+    },
+    {
+      "index": 2,
+      "key": "arrival",
+      "label": "On arrival",
+      "bps": 1000,
+      "amountUsd": 575,
+      "status": "PENDING"
+    }
+  ],
+  "termsHash": "0x0fc7d46b1836abc61ecfbe3f4a3b563111e40a26150c0b727bd4a7b468110790",
+  "bundleHash": "0xd4b1e7b1c05a61149fea96ab4764e74f6036d74e179965b1abed93dd74436ef5"
+}

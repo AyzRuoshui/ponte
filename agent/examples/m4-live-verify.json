@@ -1,0 +1,8 @@
+{
+  "valid": true,
+  "errors": [],
+  "recomputed": {
+    "termsHash": "0x0fc7d46b1836abc61ecfbe3f4a3b563111e40a26150c0b727bd4a7b468110790",
+    "bundleHash": "0xd4b1e7b1c05a61149fea96ab4764e74f6036d74e179965b1abed93dd74436ef5"
+  }
+}

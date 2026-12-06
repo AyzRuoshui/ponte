@@ -1,4 +1,4 @@
-# Ponte Trade Agent (M3-B)
+# Ponte Trade Agent (M4)
 
 The agent turns a Brazilian buyer's natural-language request into a draft purchase order:
 
@@ -105,7 +105,7 @@ The PO uses:
 - 10% supplier performance bond;
 - 1–5 milestone math with the last milestone absorbing rounding;
 - a canonical JSON terms object, SHA-256 `termsHash`, and `ipfs://` terms URI placeholder;
-- `status: "DRAFT"` and `onchain.escrow: null` until M4 wiring.
+- `status: "DRAFT"` and `onchain.escrow: null` in the off-chain draft; M4 deployed `DisputeModule` and wired it to the live `TradeEscrow` on Arbitrum Sepolia.
 
 The on-chain `TradeEscrow` stores `termsHash` as an opaque `bytes32`; SHA-256 is fine for the off-chain PO, but the M3 wiring must use the same canonicalization when it compares hashes.
 
@@ -178,7 +178,11 @@ agent/
 │   ├── live-sample-output.json # M3-A hy4-flash live sample
 │   ├── m3b-live-await.json     # M3-B live: no NCM, awaiting human confirmation
 │   ├── m3b-live-output.json    # M3-B live: confirmed NCM -> PO + bundle
-│   └── m3b-live-bundle.json    # M3-B canonical bundle (verified)
+│   ├── m3b-live-bundle.json    # M3-B canonical bundle (verified)
+│   ├── m4-live-await.json      # M4 live: AWAITING_NCM_CONFIRMATION
+│   ├── m4-live-output.json     # M4 live: confirmed NCM -> PO + bundle
+│   ├── m4-live-bundle.json     # M4 live: canonical bundle
+│   └── m4-live-verify.json     # M4 live: verify-bundle output (valid: true)
 └── test/                       # 44 node:test tests (M3-B)
 ```
 

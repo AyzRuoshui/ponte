@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>Ponte Trade — Arbitrum Sepolia deployment</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 1280px; height: 720px; background: #0b1020; color: #e6edf3; font-family: Inter, "DejaVu Sans", Arial, sans-serif; }
+  body { background: radial-gradient(1200px 700px at 20% 0%, #17233f 0%, #0b1020 55%, #080c17 100%); overflow: hidden; }
+  .wrap { padding: 28px 34px; height: 720px; display: flex; flex-direction: column; }
+  header { display: flex; align-items: flex-start; justify-content: space-between; }
+  .brand { display: flex; gap: 12px; align-items: center; }
+  .mark { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg,#58a6ff,#7ee787); box-shadow: 0 0 28px rgba(88,166,255,.35); display:flex; align-items:center; justify-content:center; color:#06101f; font-weight:900; font-size:22px; }
+  h1 { margin: 0; font-size: 24px; letter-spacing: .2px; }
+  .sub { margin-top: 4px; font-size: 13px; color: #8b98ad; }
+  .net { text-align: right; font-size: 12px; color: #8b98ad; line-height: 1.7; }
+  .net b { color: #7ee787; font-weight: 600; }
+  .status { margin: 16px 0 14px; display: flex; gap: 10px; align-items: center; font-size: 12px; }
+  .pill { border: 1px solid #2a3754; background: #111a2e; color: #b7c4da; border-radius: 999px; padding: 5px 10px; }
+  .pill.ok { color: #7ee787; border-color: #2b5d3a; background: #0f2419; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; }
+  .card { border: 1px solid #263552; background: linear-gradient(180deg,#111a2c,#0d1424); border-radius: 14px; padding: 16px 18px; position: relative; overflow: hidden; }
+  .card:before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:#58a6ff; opacity:.8; }
+  .card.module:before { background:#7ee787; }
+  .card h2 { margin: 0 0 2px; font-size: 16px; font-weight: 700; }
+  .role { font-size: 11px; color:#8b98ad; margin-bottom: 8px; }
+  .addr { font-family: "DejaVu Sans Mono", monospace; font-size: 11.5px; color:#c9d7ee; word-break: break-all; background:#0a1222; border:1px solid #1d2b45; padding:7px 8px; border-radius:8px; }
+  .meta { display:flex; gap:16px; margin-top:9px; font-size:11px; color:#8b98ad; }
+  .meta b { color:#dce8fb; font-weight:600; }
+  .links { position:absolute; right:16px; bottom:12px; display:flex; gap:10px; font-size:10.5px; }
+  .links a { color:#58a6ff; text-decoration:none; border-bottom:1px dotted #2f5d90; }
+  .links a:hover { color:#9ecbff; }
+  .tx { margin-top:7px; font-size:10.5px; color:#6f7d94; }
+  .tx .mono { color:#a5b6d0; font-size:10px; }
+  .ok { color:#7ee787; }
+  .mono { font-family:"DejaVu Sans Mono", monospace; }
+  footer { margin-top: 12px; display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#6f7d94; }
+  .dot { width:7px; height:7px; border-radius:50%; background:#7ee787; display:inline-block; margin-right:6px; box-shadow:0 0 10px #7ee787; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mark">P</div>
+      <div>
+        <h1>Ponte Trade · Arbitrum Sepolia</h1>
+        <div class="sub">On-chain deployment check · contracts v1 + DisputeModule</div>
+      </div>
+    </div>
+    <div class="net">
+      chain <b>421614</b> · Arbitrum Sepolia<br>
+      deployer <span class="mono">0x02CfA847…b1780d</span><br>
+      balance <span class="mono">0.034823628 ETH</span>
+    </div>
+  </header>
+
+  <div class="status">
+    <span class="pill ok"><span class="dot"></span>4 contracts live</span>
+    <span class="pill">Sourcify exact_match</span>
+    <span class="pill">DisputeModule bound to TradeEscrow</span>
+    <span class="pill">mainnet untouched</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>MockUSDG</h2>
+      <div class="role">6-decimal test stablecoin · settlement asset</div>
+      <div class="addr">0xB612Cd7928cE346A3803AC6D04C50361271E85Ca</div>
+      <div class="meta"><span>runtime <b>3,021 B</b></span><span>Sourcify <b class="ok">exact_match</b></span><span>match <b>61034216</b></span></div>
+      <div class="tx">deploy tx <span class="mono">0xdb7e9a70…7598</span> · block 335,542,196</div>
+      <div class="links"><a href="https://sepolia.arbiscan.io/address/0xB612Cd7928cE346A3803AC6D04C50361271E85Ca">Arbiscan</a><a href="https://repo.sourcify.dev/contracts/full_match/421614/0xB612Cd7928cE346A3803AC6D04C50361271E85Ca/">Sourcify</a></div>
+    </div>
+
+    <div class="card">
+      <h2>SupplierRegistry</h2>
+      <div class="role">supplier profiles · USDG performance bonds</div>
+      <div class="addr">0xe678103b7D8a3d6947FdcafC86fb855FC5e92563</div>
+      <div class="meta"><span>runtime <b>8,018 B</b></span><span>Sourcify <b class="ok">exact_match</b></span><span>match <b>61034218</b></span></div>
+      <div class="tx">deploy tx <span class="mono">0x8d21beeb…fb43</span> · block 335,542,204</div>
+      <div class="links"><a href="https://sepolia.arbiscan.io/address/0xe678103b7D8a3d6947FdcafC86fb855FC5e92563">Arbiscan</a><a href="https://repo.sourcify.dev/contracts/full_match/421614/0xe678103b7D8a3d6947FdcafC86fb855FC5e92563/">Sourcify</a></div>
+    </div>
+
+    <div class="card">
+      <h2>TradeEscrow</h2>
+      <div class="role">milestones · EIP-712 attestations · refunds</div>
+      <div class="addr">0xe87257A688EB7B66908230710945681b5D1ff65d</div>
+      <div class="meta"><span>runtime <b>19,129 B</b></span><span>owner <b class="mono">0x02CfA847…b1780d</b></span><span>disputeModule <b class="ok mono">0xc7149eB5…1120c</b></span></div>
+      <div class="tx">deploy tx <span class="mono">0xc8126854…e5cc</span> · operator tx <span class="mono">0x8667104a…8ae6</span></div>
+      <div class="links"><a href="https://sepolia.arbiscan.io/address/0xe87257A688EB7B66908230710945681b5D1ff65d">Arbiscan</a><a href="https://repo.sourcify.dev/contracts/full_match/421614/0xe87257A688EB7B66908230710945681b5D1ff65d/">Sourcify</a></div>
+    </div>
+
+    <div class="card module">
+      <h2>DisputeModule <span class="ok" style="font-size:11px;font-weight:500">new · M4</span></h2>
+      <div class="role">freeze · AI proposal · human appeal · refund / slash</div>
+      <div class="addr">0xc7149eB5294708423d345c1e4f2870C0F8C1120c</div>
+      <div class="meta"><span>runtime <b>7,089 B</b></span><span>owner <b class="mono">0x02CfA847…b1780d</b></span><span>challenge <b>86,400 s</b></span></div>
+      <div class="tx">deploy tx <span class="mono">0xd79d6591…2d57</span> · setDisputeModule <span class="mono">0x3b778669…9606</span></div>
+      <div class="links"><a href="https://sepolia.arbiscan.io/address/0xc7149eB5294708423d345c1e4f2870C0F8C1120c">Arbiscan</a><a href="https://repo.sourcify.dev/contracts/full_match/421614/0xc7149eB5294708423d345c1e4f2870C0F8C1120c/">Sourcify</a></div>
+    </div>
+  </div>
+
+  <footer>
+    <span><span class="dot"></span>eth_call checks: module.owner / module.escrow / escrow.disputeModule / challengePeriod</span>
+    <span class="mono">2026-12-07 · block 335595483</span>
+  </footer>
+</div>
+</body>
+</html>
