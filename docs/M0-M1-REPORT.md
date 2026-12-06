@@ -2,7 +2,7 @@
 
 日期：2026-12-06（提前于排期）
 仓库：https://github.com/AyzRuoshui/ponte
-最新提交：`fa7388e`
+最新提交：`a4f8412`
 
 ## M0（原定 12/8）
 
