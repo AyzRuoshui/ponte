@@ -99,7 +99,7 @@ Key parameters (all bounded by the owner):
 Prerequisites: [Foundry](https://book.getfoundry.sh/getting-started/installation) (`forge`, `cast`, `anvil`).
 
 ```bash
-git clone <repo-url> ponte
+git clone https://github.com/AyzRuoshui/ponte.git ponte
 cd ponte
 forge build
 forge test
