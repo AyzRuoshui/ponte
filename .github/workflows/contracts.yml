@@ -25,5 +25,16 @@ jobs:
       - name: Build
         run: forge build --sizes
 
-      - name: Test
+      - name: Test contracts
         run: forge test -vv
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Test agent
+        run: node --test agent/test/*.test.mjs
+
+      - name: Agent demo
+        run: node agent/src/cli.mjs --pretty > /dev/null

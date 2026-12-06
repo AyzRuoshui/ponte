@@ -4,7 +4,7 @@
 
 > Working name: **Ponte** (Portuguese for "bridge"). For external disambiguation, use **Ponte Trade**.
 >
-> Status: **M1 — contracts v1**. The contracts compile, 72 tests pass, and the Sepolia deploy script is ready. No contract has been deployed yet; the frontend, AI agent, and demo are M2–M4 work.
+> Status: **M2 — agent core**. Contracts v1: 72 tests. Agent: 22 tests, mock RFQ → 3 quotes → landed cost → one negotiation round → draft PO. A dedicated Sepolia deploy wallet has been generated and is awaiting testnet ETH; no contract has been deployed yet. Frontend and demo are M4 work.
 
 ## Problem
 
@@ -68,9 +68,15 @@ ponte/
 │   ├── SupplierRegistry.t.sol
 │   └── MockUSDG.t.sol
 ├── script/Deploy.s.sol         # Sepolia/local deploy script
+├── agent/
+│   ├── src/                    # RFQ, quotes, landed cost, negotiation, PO
+│   ├── fixtures/               # deterministic mock inputs
+│   ├── test/                   # 22 node:test tests
+│   └── README.md
 ├── docs/
 │   ├── SPEC.md                 # protocol specification
-│   └── THREAT_MODEL.md         # assets, threats, mitigations
+│   ├── THREAT_MODEL.md         # assets, threats, mitigations
+│   └── M0-M1-REPORT.md         # milestone report
 ├── foundry.toml
 └── remappings.txt
 ```
@@ -94,19 +100,36 @@ Key parameters (all bounded by the owner):
 | Minimum attestation confidence | 80 | 0–100 |
 | Max trade amount | 1,000,000 USDG | > 0 |
 
+## Agent (M2)
+
+The M2 agent lives in `agent/` and is a zero-dependency Node.js service:
+
+```bash
+node agent/src/cli.mjs --pretty
+node --test agent/test/*.test.mjs
+```
+
+It runs `buyer text → structured RFQ → 3 supplier quotes → landed-cost comparison → one negotiation round → draft PO` with 30/60/10 milestones and a 10% supplier bond. The default `mock` provider is fixture-driven; `live` uses an OpenAI-compatible endpoint with `deepseek-v4.1-flash`. A live failure is surfaced, never silently replaced by a rule engine. See `agent/README.md` for the landed-cost model, fixtures, and limitations.
+
 ## Quick start
 
-Prerequisites: [Foundry](https://book.getfoundry.sh/getting-started/installation) (`forge`, `cast`, `anvil`).
+Prerequisites: [Foundry](https://book.getfoundry.sh/getting-started/installation) (`forge`, `cast`, `anvil`) and Node.js 20+ for the agent.
 
 ```bash
 git clone https://github.com/AyzRuoshui/ponte.git ponte
 cd ponte
+
+# contracts
 forge build
 forge test
 forge coverage --report summary
+
+# agent (mock mode, no API key required)
+node agent/src/cli.mjs --pretty
+node --test agent/test/*.test.mjs
 ```
 
-Expected: `72 tests passed`. Coverage on the three contracts is about 95% lines / 100% functions for `TradeEscrow`.
+Expected: `72` contract tests and `22` agent tests pass. Coverage on the three contracts is about 95% lines / 100% functions for `TradeEscrow`.
 
 ## Deploy to Arbitrum Sepolia
 

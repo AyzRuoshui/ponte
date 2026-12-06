@@ -1,0 +1,65 @@
+[
+  {
+    "quoteId": "Q-SZ-001",
+    "supplier": {
+      "name": "Shenzhen Brightway Lighting Co., Ltd.",
+      "country": "CN",
+      "city": "Shenzhen",
+      "years": 9,
+      "rating": 4.7
+    },
+    "unitPriceUsd": 11.8,
+    "moq": 300,
+    "quantity": 500,
+    "leadTimeDays": 30,
+    "freightUsd": 1850,
+    "insuranceUsd": 95,
+    "originChargesUsd": 250,
+    "paymentTerms": "30% deposit / 70% before shipment",
+    "validityDays": 14,
+    "incoterm": "FOB Shenzhen",
+    "notes": "Existing CE/RoHS test reports; 2-year warranty."
+  },
+  {
+    "quoteId": "Q-NB-002",
+    "supplier": {
+      "name": "Ningbo Luminex Export Co., Ltd.",
+      "country": "CN",
+      "city": "Ningbo",
+      "years": 6,
+      "rating": 4.5
+    },
+    "unitPriceUsd": 11.45,
+    "moq": 500,
+    "quantity": 500,
+    "leadTimeDays": 35,
+    "freightUsd": 1720,
+    "insuranceUsd": 88,
+    "originChargesUsd": 180,
+    "paymentTerms": "30% deposit / 70% against B/L copy",
+    "validityDays": 10,
+    "incoterm": "FOB Shenzhen",
+    "notes": "Ships through Shenzhen warehouse; CE/RoHS included."
+  },
+  {
+    "quoteId": "Q-FS-003",
+    "supplier": {
+      "name": "Foshan Aurora Photonics Co., Ltd.",
+      "country": "CN",
+      "city": "Foshan",
+      "years": 12,
+      "rating": 4.8
+    },
+    "unitPriceUsd": 12.1,
+    "moq": 200,
+    "quantity": 500,
+    "leadTimeDays": 25,
+    "freightUsd": 1980,
+    "insuranceUsd": 110,
+    "originChargesUsd": 220,
+    "paymentTerms": "20% deposit / 80% before shipment",
+    "validityDays": 21,
+    "incoterm": "FOB Shenzhen",
+    "notes": "Fastest lead time; CE/RoHS and INMETRO-ready documentation."
+  }
+]

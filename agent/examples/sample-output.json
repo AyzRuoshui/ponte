@@ -1,0 +1,423 @@
+{
+  "rfq": {
+    "rfqId": "RFQ-2026-0001",
+    "buyer": {
+      "company": "Loja Verde Ltda",
+      "contactName": "Marina Souza",
+      "email": "marina@lojaverde.example",
+      "destinationCity": "São Paulo",
+      "destinationState": "SP",
+      "destinationCountry": "BR"
+    },
+    "product": {
+      "name": "LED panel light 60x60 40W",
+      "description": "Square LED panel, 600x600mm, 40W, 3000K, IP20, CE/RoHS",
+      "ncm": "9405.11.00",
+      "quantity": 500,
+      "unit": "piece",
+      "targetUnitPriceUsd": 12.5,
+      "specs": [
+        "600x600mm",
+        "40W",
+        "3000K",
+        "IP20",
+        "CE",
+        "RoHS"
+      ]
+    },
+    "trade": {
+      "incoterm": "FOB",
+      "originPort": "Shenzhen",
+      "destinationPort": "Santos",
+      "requestedDeliveryDays": 45,
+      "paymentTerms": "30/60/10",
+      "currency": "USD"
+    },
+    "compliance": [
+      "CE",
+      "RoHS",
+      "INMETRO"
+    ],
+    "notes": "Quote FOB Shenzhen; compare landed cost to São Paulo."
+  },
+  "quotes": [
+    {
+      "quoteId": "Q-SZ-001",
+      "supplier": {
+        "name": "Shenzhen Brightway Lighting Co., Ltd.",
+        "country": "CN",
+        "city": "Shenzhen",
+        "years": 9,
+        "rating": 4.7
+      },
+      "unitPriceUsd": 11.8,
+      "moq": 300,
+      "quantity": 500,
+      "leadTimeDays": 30,
+      "freightUsd": 1850,
+      "insuranceUsd": 95,
+      "originChargesUsd": 250,
+      "paymentTerms": "30% deposit / 70% before shipment",
+      "validityDays": 14,
+      "incoterm": "FOB Shenzhen",
+      "notes": "Existing CE/RoHS test reports; 2-year warranty."
+    },
+    {
+      "quoteId": "Q-NB-002",
+      "supplier": {
+        "name": "Ningbo Luminex Export Co., Ltd.",
+        "country": "CN",
+        "city": "Ningbo",
+        "years": 6,
+        "rating": 4.5
+      },
+      "unitPriceUsd": 11.45,
+      "moq": 500,
+      "quantity": 500,
+      "leadTimeDays": 35,
+      "freightUsd": 1720,
+      "insuranceUsd": 88,
+      "originChargesUsd": 180,
+      "paymentTerms": "30% deposit / 70% against B/L copy",
+      "validityDays": 10,
+      "incoterm": "FOB Shenzhen",
+      "notes": "Ships through Shenzhen warehouse; CE/RoHS included."
+    },
+    {
+      "quoteId": "Q-FS-003",
+      "supplier": {
+        "name": "Foshan Aurora Photonics Co., Ltd.",
+        "country": "CN",
+        "city": "Foshan",
+        "years": 12,
+        "rating": 4.8
+      },
+      "unitPriceUsd": 12.1,
+      "moq": 200,
+      "quantity": 500,
+      "leadTimeDays": 25,
+      "freightUsd": 1980,
+      "insuranceUsd": 110,
+      "originChargesUsd": 220,
+      "paymentTerms": "20% deposit / 80% before shipment",
+      "validityDays": 21,
+      "incoterm": "FOB Shenzhen",
+      "notes": "Fastest lead time; CE/RoHS and INMETRO-ready documentation."
+    }
+  ],
+  "ranked": [
+    {
+      "rank": 1,
+      "quote": {
+        "quoteId": "Q-NB-002",
+        "supplier": {
+          "name": "Ningbo Luminex Export Co., Ltd.",
+          "country": "CN",
+          "city": "Ningbo",
+          "years": 6,
+          "rating": 4.5
+        },
+        "unitPriceUsd": 11.45,
+        "moq": 500,
+        "quantity": 500,
+        "leadTimeDays": 35,
+        "freightUsd": 1720,
+        "insuranceUsd": 88,
+        "originChargesUsd": 180,
+        "paymentTerms": "30% deposit / 70% against B/L copy",
+        "validityDays": 10,
+        "incoterm": "FOB Shenzhen",
+        "notes": "Ships through Shenzhen warehouse; CE/RoHS included."
+      },
+      "landedCost": {
+        "quoteId": "Q-NB-002",
+        "supplier": "Ningbo Luminex Export Co., Ltd.",
+        "quantity": 500,
+        "fxUsdBrl": 5.42,
+        "fobUsd": 5725,
+        "originChargesUsd": 180,
+        "freightUsd": 1720,
+        "insuranceUsd": 88,
+        "cifUsd": 7713,
+        "cifBrl": 41804.46,
+        "importDutyBrl": 6688.71,
+        "ipiBrl": 2424.66,
+        "icmsBrl": 11649.96,
+        "afrmmBrl": 745.79,
+        "fixedFeesBrl": 2154.23,
+        "bankSpreadBrl": 836.09,
+        "taxesBrl": 21509.13,
+        "feesBrl": 2990.32,
+        "totalBrl": 66303.91,
+        "totalUsd": 12233.19,
+        "landedUnitUsd": 24.47,
+        "landedUnitBrl": 132.61,
+        "effectiveTaxRate": 0.5145,
+        "landedMultiplier": 2.1368
+      },
+      "score": 0.9664
+    },
+    {
+      "rank": 2,
+      "quote": {
+        "quoteId": "Q-SZ-001",
+        "supplier": {
+          "name": "Shenzhen Brightway Lighting Co., Ltd.",
+          "country": "CN",
+          "city": "Shenzhen",
+          "years": 9,
+          "rating": 4.7
+        },
+        "unitPriceUsd": 11.8,
+        "moq": 300,
+        "quantity": 500,
+        "leadTimeDays": 30,
+        "freightUsd": 1850,
+        "insuranceUsd": 95,
+        "originChargesUsd": 250,
+        "paymentTerms": "30% deposit / 70% before shipment",
+        "validityDays": 14,
+        "incoterm": "FOB Shenzhen",
+        "notes": "Existing CE/RoHS test reports; 2-year warranty."
+      },
+      "landedCost": {
+        "quoteId": "Q-SZ-001",
+        "supplier": "Shenzhen Brightway Lighting Co., Ltd.",
+        "quantity": 500,
+        "fxUsdBrl": 5.42,
+        "fobUsd": 5900,
+        "originChargesUsd": 250,
+        "freightUsd": 1850,
+        "insuranceUsd": 95,
+        "cifUsd": 8095,
+        "cifBrl": 43874.9,
+        "importDutyBrl": 7019.98,
+        "ipiBrl": 2544.74,
+        "icmsBrl": 12203.53,
+        "afrmmBrl": 802.16,
+        "fixedFeesBrl": 2154.23,
+        "bankSpreadBrl": 877.5,
+        "taxesBrl": 22570.42,
+        "feesBrl": 3031.73,
+        "totalBrl": 69477.05,
+        "totalUsd": 12818.64,
+        "landedUnitUsd": 25.64,
+        "landedUnitBrl": 138.95,
+        "effectiveTaxRate": 0.5144,
+        "landedMultiplier": 2.1727
+      },
+      "score": 0.9415
+    },
+    {
+      "rank": 3,
+      "quote": {
+        "quoteId": "Q-FS-003",
+        "supplier": {
+          "name": "Foshan Aurora Photonics Co., Ltd.",
+          "country": "CN",
+          "city": "Foshan",
+          "years": 12,
+          "rating": 4.8
+        },
+        "unitPriceUsd": 12.1,
+        "moq": 200,
+        "quantity": 500,
+        "leadTimeDays": 25,
+        "freightUsd": 1980,
+        "insuranceUsd": 110,
+        "originChargesUsd": 220,
+        "paymentTerms": "20% deposit / 80% before shipment",
+        "validityDays": 21,
+        "incoterm": "FOB Shenzhen",
+        "notes": "Fastest lead time; CE/RoHS and INMETRO-ready documentation."
+      },
+      "landedCost": {
+        "quoteId": "Q-FS-003",
+        "supplier": "Foshan Aurora Photonics Co., Ltd.",
+        "quantity": 500,
+        "fxUsdBrl": 5.42,
+        "fobUsd": 6050,
+        "originChargesUsd": 220,
+        "freightUsd": 1980,
+        "insuranceUsd": 110,
+        "cifUsd": 8360,
+        "cifBrl": 45311.2,
+        "importDutyBrl": 7249.79,
+        "ipiBrl": 2628.05,
+        "icmsBrl": 12587.55,
+        "afrmmBrl": 858.53,
+        "fixedFeesBrl": 2154.23,
+        "bankSpreadBrl": 906.22,
+        "taxesBrl": 23323.92,
+        "feesBrl": 3060.45,
+        "totalBrl": 71695.57,
+        "totalUsd": 13227.97,
+        "landedUnitUsd": 26.46,
+        "landedUnitBrl": 143.39,
+        "effectiveTaxRate": 0.5147,
+        "landedMultiplier": 2.1864
+      },
+      "score": 0.9341
+    }
+  ],
+  "negotiation": {
+    "message": "Obrigado pela proposta. Podemos fechar em US$ 11,10 por unidade, com 20% de entrada e 80% contra cópia do B/L, mantendo FOB Shenzhen e prazo de 32 dias. A validade é de 10 dias.",
+    "counterQuote": {
+      "quoteId": "Q-NB-002-R1",
+      "supplier": {
+        "name": "Ningbo Luminex Export Co., Ltd.",
+        "country": "CN",
+        "city": "Ningbo",
+        "years": 6,
+        "rating": 4.5
+      },
+      "unitPriceUsd": 11.1,
+      "moq": 500,
+      "quantity": 500,
+      "leadTimeDays": 32,
+      "freightUsd": 1720,
+      "insuranceUsd": 88,
+      "originChargesUsd": 180,
+      "paymentTerms": "20% deposit / 80% against B/L copy",
+      "validityDays": 10,
+      "incoterm": "FOB Shenzhen",
+      "notes": "Revised after one negotiation round: 3% unit discount, lower deposit."
+    },
+    "accepted": true,
+    "originalQuoteId": "Q-NB-002",
+    "finalQuoteId": "Q-NB-002-R1"
+  },
+  "po": {
+    "poNumber": "PONTE-PO-20261206-001",
+    "createdAt": "2026-12-06T16:09:02.303Z",
+    "status": "DRAFT",
+    "rfqId": "RFQ-2026-0001",
+    "buyer": {
+      "company": "Loja Verde Ltda",
+      "contactName": "Marina Souza",
+      "email": "marina@lojaverde.example",
+      "destinationCity": "São Paulo",
+      "destinationState": "SP",
+      "destinationCountry": "BR"
+    },
+    "supplier": {
+      "name": "Ningbo Luminex Export Co., Ltd.",
+      "country": "CN",
+      "city": "Ningbo",
+      "rating": 4.5
+    },
+    "product": {
+      "name": "LED panel light 60x60 40W",
+      "description": "Square LED panel, 600x600mm, 40W, 3000K, IP20, CE/RoHS",
+      "ncm": "9405.11.00",
+      "quantity": 500,
+      "unit": "piece",
+      "specs": [
+        "600x600mm",
+        "40W",
+        "3000K",
+        "IP20",
+        "CE",
+        "RoHS"
+      ]
+    },
+    "quantity": 500,
+    "unitPriceUsd": 11.1,
+    "totalUsd": 5550,
+    "incoterm": "FOB Shenzhen",
+    "originPort": "Shenzhen",
+    "destinationPort": "Santos",
+    "leadTimeDays": 32,
+    "paymentTerms": "30% deposit / 60% against B/L copy / 10% on arrival",
+    "milestones": [
+      {
+        "key": "deposit",
+        "label": "Deposit",
+        "bps": 3000,
+        "amountUsd": 1665
+      },
+      {
+        "key": "bill-of-lading",
+        "label": "Against B/L copy",
+        "bps": 6000,
+        "amountUsd": 3330
+      },
+      {
+        "key": "arrival",
+        "label": "On arrival",
+        "bps": 1000,
+        "amountUsd": 555
+      }
+    ],
+    "supplierBondUsd": 555,
+    "supplierBondBps": 1000,
+    "landedCost": {
+      "totalUsd": 11969.75,
+      "totalBrl": 64876.07,
+      "landedUnitUsd": 23.94,
+      "fxUsdBrl": 5.42
+    },
+    "terms": {
+      "poNumber": "PONTE-PO-20261206-001",
+      "rfqId": "RFQ-2026-0001",
+      "buyer": {
+        "company": "Loja Verde Ltda",
+        "destinationCity": "São Paulo",
+        "destinationState": "SP",
+        "destinationCountry": "BR"
+      },
+      "supplier": {
+        "name": "Ningbo Luminex Export Co., Ltd.",
+        "country": "CN",
+        "city": "Ningbo"
+      },
+      "product": {
+        "name": "LED panel light 60x60 40W",
+        "ncm": "9405.11.00",
+        "quantity": 500,
+        "unit": "piece",
+        "specs": [
+          "600x600mm",
+          "40W",
+          "3000K",
+          "IP20",
+          "CE",
+          "RoHS"
+        ]
+      },
+      "unitPriceUsd": 11.1,
+      "totalUsd": 5550,
+      "incoterm": "FOB Shenzhen",
+      "originPort": "Shenzhen",
+      "destinationPort": "Santos",
+      "leadTimeDays": 32,
+      "paymentTerms": "30% deposit / 60% against B/L copy / 10% on arrival",
+      "milestonesBps": [
+        3000,
+        6000,
+        1000
+      ],
+      "supplierBondBps": 1000,
+      "currency": "USD",
+      "generatedBy": "ponte-agent-m2"
+    },
+    "termsHash": "0x65ce3a7ad1cee5a78ab702d90b74196a4e5492122cc3415e9fb4d4167790849f",
+    "termsUri": "ipfs://65ce3a7ad1cee5a78ab702d90b74196a4e5492122cc3415e9fb4d4167790849f",
+    "onchain": {
+      "chainId": 421614,
+      "escrow": null,
+      "txHash": null
+    },
+    "notes": [
+      "Draft generated by the Ponte M2 mock pipeline.",
+      "Terms hash is SHA-256 over canonical JSON; on-chain use will switch to the escrow's termsHash convention.",
+      "Supplier bond and escrow addresses are wired in M3/M4."
+    ]
+  },
+  "meta": {
+    "pipeline": "ponte-agent-m2-v1",
+    "provider": "mock",
+    "generatedAt": "2026-12-06T16:09:02.303Z",
+    "decisionRule": "lowest landed unit cost; lead time/rating are tie-breakers only"
+  }
+}

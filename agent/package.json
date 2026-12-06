@@ -1,0 +1,16 @@
+{
+  "name": "@ponte/agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ponte Trade agent: RFQ, three quotes, landed cost, one negotiation round, purchase order.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node src/cli.mjs --input fixtures/buyer-request.txt --mode mock --pretty",
+    "pipeline": "node src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

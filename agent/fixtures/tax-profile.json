@@ -1,0 +1,14 @@
+{
+  "ncm": "9405.11.00",
+  "description": "LED panel light, 600x600mm, 40W — mock Brazil import profile. Not tax advice.",
+  "fxUsdBrl": 5.42,
+  "importDutyRate": 0.16,
+  "ipiRate": 0.05,
+  "icmsRate": 0.18,
+  "afrmmRate": 0.08,
+  "siscomexBRL": 154.23,
+  "thdBrl": 1200,
+  "handlingBrl": 800,
+  "bankSpreadRate": 0.02,
+  "insuranceRate": 0.005
+}

@@ -1,0 +1,24 @@
+{
+  "message": "Obrigado pela proposta. Podemos fechar em US$ 11,10 por unidade, com 20% de entrada e 80% contra cópia do B/L, mantendo FOB Shenzhen e prazo de 32 dias. A validade é de 10 dias.",
+  "counterQuote": {
+    "quoteId": "Q-NB-002-R1",
+    "supplier": {
+      "name": "Ningbo Luminex Export Co., Ltd.",
+      "country": "CN",
+      "city": "Ningbo",
+      "years": 6,
+      "rating": 4.5
+    },
+    "unitPriceUsd": 11.1,
+    "moq": 500,
+    "quantity": 500,
+    "leadTimeDays": 32,
+    "freightUsd": 1720,
+    "insuranceUsd": 88,
+    "originChargesUsd": 180,
+    "paymentTerms": "20% deposit / 80% against B/L copy",
+    "validityDays": 10,
+    "incoterm": "FOB Shenzhen",
+    "notes": "Revised after one negotiation round: 3% unit discount, lower deposit."
+  }
+}

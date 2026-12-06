@@ -1,0 +1,30 @@
+{
+  "rfqId": "RFQ-2026-0001",
+  "buyer": {
+    "company": "Loja Verde Ltda",
+    "contactName": "Marina Souza",
+    "email": "marina@lojaverde.example",
+    "destinationCity": "São Paulo",
+    "destinationState": "SP",
+    "destinationCountry": "BR"
+  },
+  "product": {
+    "name": "LED panel light 60x60 40W",
+    "description": "Square LED panel, 600x600mm, 40W, 3000K, IP20, CE/RoHS",
+    "ncm": "9405.11.00",
+    "quantity": 500,
+    "unit": "piece",
+    "targetUnitPriceUsd": 12.5,
+    "specs": ["600x600mm", "40W", "3000K", "IP20", "CE", "RoHS"]
+  },
+  "trade": {
+    "incoterm": "FOB",
+    "originPort": "Shenzhen",
+    "destinationPort": "Santos",
+    "requestedDeliveryDays": 45,
+    "paymentTerms": "30/60/10",
+    "currency": "USD"
+  },
+  "compliance": ["CE", "RoHS", "INMETRO"],
+  "notes": "Quote FOB Shenzhen; compare landed cost to São Paulo."
+}
