@@ -80,7 +80,10 @@ ponte/
 ├── docs/
 │   ├── SPEC.md                 # protocol specification
 │   ├── THREAT_MODEL.md         # assets, threats, mitigations
-│   └── M0-M1-REPORT.md         # milestone report
+│   ├── M0-M1-REPORT.md         # milestone report
+│   ├── M2-REPORT.md
+│   ├── M3-REPORT.md
+│   └── M3B-REPORT.md           # NCM gate, dispute module, attestation, bundle
 ├── foundry.toml
 └── remappings.txt
 ```

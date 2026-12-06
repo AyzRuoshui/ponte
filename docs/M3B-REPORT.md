@@ -145,4 +145,6 @@ node agent/src/verify-bundle.mjs /tmp/live-bundle.json
 - 合约：`src/DisputeModule.sol`、`test/DisputeModule.t.sol`、`test/Attestation.t.sol`、`script/DeployDisputeModule.s.sol`。
 - Agent：NCM、bundle、attestation 服务、CLI resume、fixtures、tests、live 示例。
 - 文档：本报告、根 README / agent README 更新。
-- 未提交 commit：本次改动将在交账后提交；commit 号另附。
+- 实现 commit：`0933a65`（`feat(m3b): add NCM confirmation gate, dispute module, attestation service and bundle`）。
+- 仓库：`https://github.com/AyzRuoshui/ponte`
+- 报告：`docs/M3B-REPORT.md`
