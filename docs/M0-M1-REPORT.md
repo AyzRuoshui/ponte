@@ -23,10 +23,10 @@
 | 测试稳定币 | 完成 | `src/MockUSDG.sol`：6 decimals、ERC20、Pausable、1,000 USDG/小时 faucet。仅 Sepolia/本地使用。 |
 | 供应商注册表 | 完成 | `src/SupplierRegistry.sol`：注册、保证金充值/提取、escrow operator 锁定/解锁/罚没、成交/争议计数、暂停、rescue、solvency 视图。 |
 | 托管合约 | 完成 | `src/TradeEscrow.sol`：创建 PO、全额资金、1–5 里程碑、EIP-712 单据 attestation、挑战期、放款、取消/过期、逾期退款、争议冻结/拆分/罚没、pause、rescue、负债记账。 |
-| 测试 | 完成 | 3 个 suite，**70 tests passed**；含完整生命周期、全部权限/边界、EIP-712 错误签名/过期/低置信度/bundle 不匹配、争议、退款、pause、rescue、2 个 fuzz（256 runs）。 |
-| 覆盖率 | 完成 | 总行覆盖 **95.58%**；`TradeEscrow` 行覆盖 **97.45%**、函数覆盖 **100%**、分支 **62.24%**。 |
+| 测试 | 完成 | 3 个 suite，**72 tests passed**；含完整生命周期、全部权限/边界、EIP-712 错误签名/过期/低置信度/bundle 不匹配、争议、退款、pause、rescue、2 个 fuzz（256 runs）。 |
+| 覆盖率 | 完成 | 总行覆盖 **95.8%**；`TradeEscrow` 行覆盖 **97.78%**、函数覆盖 **100%**、分支 **62.63%**。 |
 | 部署脚本 | 完成 | `script/Deploy.s.sol`；chain guard 只允许 421614（Arbitrum Sepolia）或 31337（anvil）。本地 anvil 全流程演练成功：MockUSDG / SupplierRegistry / TradeEscrow 部署、operator 注册、参数核对均通过。 |
-| 合约体积 | 通过 | `TradeEscrow` runtime 19,103 B，低于 24,576 B 上限，余量 5,473 B。 |
+| 合约体积 | 通过 | `TradeEscrow` runtime 19,129 B，低于 24,576 B 上限，余量 5,447 B。 |
 | GitHub | 完成 | https://github.com/AyzRuoshui/ponte |
 
 ## 链接

@@ -471,8 +471,8 @@ contract TradeEscrow is Ownable2Step, Pausable, ReentrancyGuard, EIP712 {
     function freezeForDispute(uint256 tradeId, uint256 milestoneIndex) external onlyDisputeModule nonReentrant {
         TradeTypes.Trade storage trade = _trade(tradeId);
         if (
-            trade.status == TradeTypes.TradeStatus.COMPLETED || trade.status == TradeTypes.TradeStatus.CANCELLED
-                || trade.status == TradeTypes.TradeStatus.EXPIRED || trade.status == TradeTypes.TradeStatus.REFUNDED
+            trade.status != TradeTypes.TradeStatus.FUNDED && trade.status != TradeTypes.TradeStatus.DOCS_SUBMITTED
+                && trade.status != TradeTypes.TradeStatus.RESOLVED
         ) {
             revert InvalidStatus();
         }
@@ -542,6 +542,7 @@ contract TradeEscrow is Ownable2Step, Pausable, ReentrancyGuard, EIP712 {
         if (recipient == address(0)) revert ZeroAddress();
 
         TradeTypes.Trade storage trade = _trade(tradeId);
+        if (trade.status != TradeTypes.TradeStatus.DISPUTED) revert InvalidStatus();
         if (amount > trade.supplierBond) revert InvalidParam();
         trade.supplierBond -= amount;
 

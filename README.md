@@ -4,7 +4,7 @@
 
 > Working name: **Ponte** (Portuguese for "bridge"). For external disambiguation, use **Ponte Trade**.
 >
-> Status: **M1 — contracts v1**. The contracts compile, 70 tests pass, and the Sepolia deploy script is ready. No contract has been deployed yet; the frontend, AI agent, and demo are M2–M4 work.
+> Status: **M1 — contracts v1**. The contracts compile, 72 tests pass, and the Sepolia deploy script is ready. No contract has been deployed yet; the frontend, AI agent, and demo are M2–M4 work.
 
 ## Problem
 
@@ -106,7 +106,7 @@ forge test
 forge coverage --report summary
 ```
 
-Expected: `70 tests passed`. Coverage on the three contracts is about 95% lines / 100% functions for `TradeEscrow`.
+Expected: `72 tests passed`. Coverage on the three contracts is about 95% lines / 100% functions for `TradeEscrow`.
 
 ## Deploy to Arbitrum Sepolia
 

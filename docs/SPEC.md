@@ -207,7 +207,7 @@ The v1 dispute module is a trusted contract. It is the only caller allowed to us
 
 `freezeForDispute(tradeId, milestoneIndex)`:
 
-- trade not `COMPLETED`, `CANCELLED`, `EXPIRED`, or `REFUNDED`;
+- trade status `FUNDED`, `DOCS_SUBMITTED`, or `RESOLVED` (an unfunded `CREATED` trade cannot be frozen);
 - milestone not released and not already disputed;
 - set `milestone.disputed = true`, `trade.status = DISPUTED`;
 - on the first dispute, set `disputedEver = true` and record a disputed trade.
@@ -231,7 +231,7 @@ No protocol fee is charged on a disputed split; the split is the net economic ou
 
 `slashSupplierBond(tradeId, amount, recipient)`:
 
-- caller is the dispute module; `amount > 0`, `recipient != 0`;
+- caller is the dispute module; trade status is `DISPUTED`; `amount > 0`, `recipient != 0`;
 - `amount <= trade.supplierBond`;
 - reduce `trade.supplierBond`, call `registry.slashBond`;
 - the remainder stays locked until completion/refund.

@@ -793,6 +793,24 @@ contract TradeEscrowTest is Test {
     // Dispute guards
     // ---------------------------------------------------------------------
 
+    function testFreezeUnfundedTradeReverts() public {
+        uint256 id = _createDefaultTrade();
+
+        vm.prank(disputeModule);
+        vm.expectRevert(TradeEscrow.InvalidStatus.selector);
+        escrow.freezeForDispute(id, 0);
+    }
+
+    function testSlashOutsideDisputeReverts() public {
+        uint256 id = _createDefaultTrade();
+        vm.prank(buyer);
+        escrow.fundTrade(id);
+
+        vm.prank(disputeModule);
+        vm.expectRevert(TradeEscrow.InvalidStatus.selector);
+        escrow.slashSupplierBond(id, 1, buyer);
+    }
+
     function testFreezeTwiceReverts() public {
         uint256 id = _createDefaultTrade();
         vm.prank(buyer);

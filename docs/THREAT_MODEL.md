@@ -60,7 +60,7 @@ Scope: `TradeEscrow`, `SupplierRegistry`, `MockUSDG`, the deploy script, and the
 
 **Threat:** A malicious dispute module freezes milestones and splits them to itself or an accomplice, or slashes bonds arbitrarily.
 
-**Mitigation:** The module can only act on a trade that exists; `resolveDispute` must split exactly `milestone.amount`; slashing is capped at `trade.supplierBond`; the module cannot move funds outside the trade's buyer/supplier; `setDisputeModule` is owner-only.
+**Mitigation:** The module can only act on a funded trade (`FUNDED`, `DOCS_SUBMITTED`, or `RESOLVED`); `resolveDispute` must split exactly `milestone.amount`; slashing is capped at `trade.supplierBond` and only allowed while the trade is `DISPUTED`; the module cannot move funds outside the trade's buyer/supplier; `setDisputeModule` is owner-only.
 
 **Residual:** A malicious module can still grief a trade by freezing it indefinitely or splitting 100% to the wrong party. v1 trusts the module. M2 should add a challenge bond and an appeal path.
 
@@ -182,6 +182,6 @@ Scope: `TradeEscrow`, `SupplierRegistry`, `MockUSDG`, the deploy script, and the
 
 ## 5. Test evidence
 
-- 70 tests, including full lifecycle, all guards, EIP-712 wrong signer/expiry/confidence/bundle mismatch, dispute freeze/resolve/slash, expired refund, pause, rescue, and two fuzz tests.
+- 72 tests, including full lifecycle, all guards, EIP-712 wrong signer/expiry/confidence/bundle mismatch, dispute freeze/resolve/slash, expired refund, pause, rescue, and two fuzz tests.
 - `forge coverage`: `TradeEscrow` ~97% lines, 100% functions; total ~95% lines.
 - Invariants are asserted in tests (`totalLiabilitiesByToken == 0` after completion/refund; `isSolvent` true). A stateful invariant suite is M2 work.
