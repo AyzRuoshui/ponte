@@ -35,7 +35,7 @@ node agent/src/cli.mjs --pretty --out agent/examples/sample-output.json
 | Mode | Behavior |
 | --- | --- |
 | `mock` (default) | Reads deterministic fixtures from `agent/fixtures/`. It does **not** parse the buyer text with heuristics. It exists so the pipeline, landed-cost math, negotiation, and PO can be tested without an LLM. |
-| `live` | Calls an OpenAI-compatible `/chat/completions` endpoint. Requires `LLM_BASE_URL` and `LLM_API_KEY`; model defaults to `deepseek-v4.1-flash`. |
+| `live` | Calls an OpenAI-compatible `/chat/completions` endpoint. Requires `LLM_BASE_URL` and `LLM_API_KEY`; model defaults to `hy4-flash`. |
 
 **No fallback:** if `live` is selected and the API fails, returns invalid JSON, or lacks credentials, the pipeline throws. It never silently falls back to `mock` or a rule engine.
 
@@ -45,7 +45,7 @@ Live configuration (M3):
 export LLM_MODE=live
 export LLM_BASE_URL=https://your-gateway.example/v1
 export LLM_API_KEY=...          # never commit
-export LLM_MODEL=deepseek-v4.1-flash
+export LLM_MODEL=hy4-flash
 node agent/src/cli.mjs --input agent/fixtures/buyer-request.txt --pretty
 ```
 

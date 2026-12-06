@@ -23,7 +23,7 @@ Options:
   --debug              Print stack traces on error
   --help               Show this help
 
-Live mode requires LLM_BASE_URL, LLM_API_KEY, LLM_MODEL (default deepseek-v4.1-flash).
+Live mode requires LLM_BASE_URL, LLM_API_KEY, LLM_MODEL (default hy4-flash).
 There is no rule-engine fallback: a live failure is reported as an error.
 `;
 }

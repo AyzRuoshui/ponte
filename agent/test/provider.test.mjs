@@ -66,7 +66,7 @@ test("live provider parses RFQ, quotes and negotiation JSON", async () => {
     env: {
       LLM_BASE_URL: "https://api.example.com/v1",
       LLM_API_KEY: "test-key",
-      LLM_MODEL: "deepseek-v4.1-flash",
+      LLM_MODEL: "hy4-flash",
     },
     fetchImpl,
   });
@@ -76,7 +76,7 @@ test("live provider parses RFQ, quotes and negotiation JSON", async () => {
   assert.equal((await provider.collectQuotes(rfq)).length, 3);
   assert.equal((await provider.negotiate(rfq, quotes[1], [])).counterQuote.unitPriceUsd, 11.1);
   assert.equal(lastRequest.url, "https://api.example.com/v1/chat/completions");
-  assert.equal(lastRequest.body.model, "deepseek-v4.1-flash");
+  assert.equal(lastRequest.body.model, "hy4-flash");
 });
 
 test("live provider strips markdown fences", async () => {

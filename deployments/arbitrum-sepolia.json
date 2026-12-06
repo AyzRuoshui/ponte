@@ -28,5 +28,26 @@
   "operatorRegistration": {
     "txHash": "0x8667104a8cc56adbd6154debd1811ee236afcd4499acec2633bc502493a28ae6",
     "blockNumber": 335542220
+  },
+  "verification": {
+    "provider": "Sourcify",
+    "match": "exact_match",
+    "contracts": {
+      "MockUSDG": {
+        "matchId": "61034216",
+        "verifiedAt": "2026-12-06T17:00:20Z",
+        "url": "https://repo.sourcify.dev/contracts/full_match/421614/0xB612Cd7928cE346A3803AC6D04C50361271E85Ca/"
+      },
+      "SupplierRegistry": {
+        "matchId": "61034218",
+        "verifiedAt": "2026-12-06T17:00:33Z",
+        "url": "https://repo.sourcify.dev/contracts/full_match/421614/0xe678103b7D8a3d6947FdcafC86fb855FC5e92563/"
+      },
+      "TradeEscrow": {
+        "matchId": "61034219",
+        "verifiedAt": "2026-12-06T17:00:42Z",
+        "url": "https://repo.sourcify.dev/contracts/full_match/421614/0xe87257A688EB7B66908230710945681b5D1ff65d/"
+      }
+    }
   }
 }

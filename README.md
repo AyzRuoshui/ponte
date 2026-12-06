@@ -109,7 +109,7 @@ node agent/src/cli.mjs --pretty
 node --test agent/test/*.test.mjs
 ```
 
-It runs `buyer text → structured RFQ → 3 supplier quotes → landed-cost comparison → one negotiation round → draft PO` with 30/60/10 milestones and a 10% supplier bond. The default `mock` provider is fixture-driven; `live` uses an OpenAI-compatible endpoint with `deepseek-v4.1-flash`. A live failure is surfaced, never silently replaced by a rule engine. See `agent/README.md` for the landed-cost model, fixtures, and limitations.
+It runs `buyer text → structured RFQ → 3 supplier quotes → landed-cost comparison → one negotiation round → draft PO` with 30/60/10 milestones and a 10% supplier bond. The default `mock` provider is fixture-driven; `live` uses an OpenAI-compatible endpoint with `hy4-flash`. A live failure is surfaced, never silently replaced by a rule engine. See `agent/README.md` for the landed-cost model, fixtures, and limitations.
 
 ## Quick start
 
@@ -159,6 +159,8 @@ Deployer/owner/attestor for the MVP: `0x02CfA847e11BCd77615F5a948E61926999b1780d
 | `TradeEscrow` | `0xe87257A688EB7B66908230710945681b5D1ff65d` | [0xc81268…e5cc](https://sepolia.arbiscan.io/tx/0xc8126854226523a845483bbb91779a50950f69feca9d36c07da9e0645344e5cc) |
 
 Operator registration tx: [0x866710…8ae6](https://sepolia.arbiscan.io/tx/0x8667104a8cc56adbd6154debd1811ee236afcd4499acec2633bc502493a28ae6). On-chain checks: `MockUSDG.decimals() == 6`, `SupplierRegistry.escrowOperators(TradeEscrow) == true`, `TradeEscrow.registry() == SupplierRegistry`, `TradeEscrow.attestor() == deployer`, `TradeEscrow.feeBps() == 100`.
+
+Source verification (Sourcify, `exact_match` for creation and runtime bytecode): [MockUSDG](https://repo.sourcify.dev/contracts/full_match/421614/0xB612Cd7928cE346A3803AC6D04C50361271E85Ca/) · [SupplierRegistry](https://repo.sourcify.dev/contracts/full_match/421614/0xe678103b7D8a3d6947FdcafC86fb855FC5e92563/) · [TradeEscrow](https://repo.sourcify.dev/contracts/full_match/421614/0xe87257A688EB7B66908230710945681b5D1ff65d/). Full record: [`deployments/arbitrum-sepolia.json`](deployments/arbitrum-sepolia.json).
 
 ## EIP-712 attestation
 

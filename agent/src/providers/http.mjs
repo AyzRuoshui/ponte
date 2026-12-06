@@ -47,14 +47,14 @@ export function parseJsonContent(text) {
 
 /**
  * OpenAI-compatible chat-completions provider.
- * Configure with LLM_BASE_URL, LLM_API_KEY, LLM_MODEL (default deepseek-v4.1-flash).
+ * Configure with LLM_BASE_URL, LLM_API_KEY, LLM_MODEL (default hy4-flash).
  * There is deliberately no fallback to the mock provider or a rule engine.
  */
 export class HttpProvider {
   constructor({
     baseUrl,
     apiKey,
-    model = "deepseek-v4.1-flash",
+    model = "hy4-flash",
     fetchImpl = globalThis.fetch,
     jsonMode = true,
     temperature = 0.2,

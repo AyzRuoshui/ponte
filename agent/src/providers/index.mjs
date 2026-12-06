@@ -22,7 +22,7 @@ export function createProvider({
     return new HttpProvider({
       baseUrl: env.LLM_BASE_URL,
       apiKey: env.LLM_API_KEY,
-      model: env.LLM_MODEL || "deepseek-v4.1-flash",
+      model: env.LLM_MODEL || "hy4-flash",
       fetchImpl,
       jsonMode: String(env.LLM_JSON_MODE ?? "true") !== "false",
       temperature: Number(env.LLM_TEMPERATURE ?? 0.2),
