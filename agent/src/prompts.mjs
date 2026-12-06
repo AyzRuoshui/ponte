@@ -60,6 +60,18 @@ export const NEGOTIATION_SCHEMA = `{
   "counterQuote": { ...same shape as one quote... }
 }`;
 
+export const NCM_SCHEMA = `{
+  "candidates": [
+    {
+      "code": "dddd.dd.dd",
+      "confidence": 0.0,
+      "rationale": "why this NCM fits the product",
+      "evidence": "short source or classification reasoning"
+    }
+  ],
+  "disclaimer": "string"
+}`;
+
 export function rfqPrompt(input) {
   return {
     system: [
@@ -70,6 +82,20 @@ export function rfqPrompt(input) {
       RFQ_SCHEMA,
     ].join("\n"),
     user: `Buyer message:\n${input}`,
+  };
+}
+
+export function ncmPrompt(rfq) {
+  return {
+    system: [
+      "You are a Brazilian customs classification assistant. Propose likely NCM codes for the product below.",
+      "Give at most three candidates, ordered by fit. Each candidate needs a code in dddd.dd.dd format, a confidence between 0 and 1, a concise rationale, and short evidence.",
+      "Do not choose a final code and do not claim legal certainty. The buyer must confirm a candidate before any landed-cost calculation.",
+      "If the description is too vague, return fewer candidates and say what is missing.",
+      "Return JSON only, no markdown fences, matching this schema:",
+      NCM_SCHEMA,
+    ].join("\n"),
+    user: `RFQ:\n${JSON.stringify(rfq, null, 2)}`,
   };
 }
 

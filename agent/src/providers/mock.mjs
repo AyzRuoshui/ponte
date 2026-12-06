@@ -7,18 +7,23 @@ import path from "node:path";
  * That keeps the mock deterministic and avoids pretending a rule engine is an LLM.
  */
 export class MockProvider {
-  constructor({ fixturesDir }) {
+  constructor({ fixturesDir, rfqFixture = "rfq.json" }) {
     this.mode = "mock";
     this.fixturesDir = fixturesDir;
+    this.rfqFixture = rfqFixture;
   }
 
   readFixture(name) {
-    const file = path.join(this.fixturesDir, name);
+    const file = path.isAbsolute(name) ? name : path.join(this.fixturesDir, name);
     return JSON.parse(fs.readFileSync(file, "utf8"));
   }
 
   async parseRfq(_input) {
-    return structuredClone(this.readFixture("rfq.json"));
+    return structuredClone(this.readFixture(this.rfqFixture));
+  }
+
+  async recommendNcm(_rfq) {
+    return structuredClone(this.readFixture("ncm-recommendations.json"));
   }
 
   async collectQuotes(_rfq) {

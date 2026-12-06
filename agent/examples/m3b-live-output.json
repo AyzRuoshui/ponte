@@ -1,0 +1,729 @@
+{
+  "status": "COMPLETE",
+  "rfq": {
+    "rfqId": "RFQ-BR-LED-60X60-001",
+    "buyer": {
+      "company": "Não informado",
+      "contactName": "Não informado",
+      "destinationCity": "São Paulo",
+      "destinationState": "São Paulo",
+      "destinationCountry": "BR"
+    },
+    "product": {
+      "name": "Painel de LED 60x60 40W",
+      "description": "Painéis de LED 60x60, 40W, 3000K, IP20.",
+      "ncm": "9405.42.00",
+      "quantity": 500,
+      "unit": "unidades",
+      "targetUnitPriceUsd": 12.5,
+      "specs": [
+        "60x60",
+        "40W",
+        "3000K",
+        "IP20"
+      ]
+    },
+    "trade": {
+      "incoterm": "FOB Shenzhen",
+      "originPort": "Shenzhen",
+      "destinationPort": "TBD",
+      "requestedDeliveryDays": 45,
+      "paymentTerms": "30/60/10",
+      "currency": "USD"
+    },
+    "compliance": [
+      "CE",
+      "RoHS"
+    ],
+    "notes": "NCM não informado pelo comprador; solicitada recomendação para confirmação antes do cálculo do custo final. Empresa, contato, e-mail e porto de destino não informados; campos de exibição preenchidos com placeholders. O NCM foi deixado em branco porque não foi informado e não deve ser inventado.",
+    "ncmConfirmation": {
+      "code": "9405.42.00",
+      "rationale": "Painel luminoso de LED para iluminação geral, 40W, 3000K, IP20, provavelmente classificável como luminária de LED.",
+      "confidence": 0.84,
+      "evidence": "NCM 9405.42 corresponde a luminárias e aparelhos de iluminação de LED; descrição indica painel de LED para iluminação, não apenas módulo/fonte de luz.",
+      "selectedFromCandidates": true,
+      "confirmedBy": "human",
+      "confirmedAt": "2026-12-06T22:03:30.847Z",
+      "disclaimer": "NCM classification must be confirmed by a Brazilian customs broker before filing."
+    }
+  },
+  "quotes": [
+    {
+      "quoteId": "RFQ-BR-LED-60X60-001-Q1",
+      "supplier": {
+        "name": "Shenzhen Lumitek Lighting Co., Ltd.",
+        "country": "CN",
+        "city": "Shenzhen",
+        "years": 8,
+        "rating": 4.6
+      },
+      "unitPriceUsd": 12.35,
+      "moq": 300,
+      "quantity": 500,
+      "leadTimeDays": 35,
+      "freightUsd": 0,
+      "insuranceUsd": 0,
+      "originChargesUsd": 120,
+      "paymentTerms": "30% deposit / 60% against B/L copy / 10% after delivery",
+      "validityDays": 20,
+      "incoterm": "FOB Shenzhen",
+      "notes": "Price for 500 units of LED panel 60x60, 40W, 3000K, IP20. CE/RoHS documentation can be provided upon request. NCM 9405.42.00 should be confirmed by Brazilian customs broker before import clearance."
+    },
+    {
+      "quoteId": "RFQ-BR-LED-60X60-001-Q2",
+      "supplier": {
+        "name": "Guangdong Brightstar Optoelectronics Ltd.",
+        "country": "CN",
+        "city": "Zhongshan",
+        "years": 12,
+        "rating": 4.8
+      },
+      "unitPriceUsd": 12.9,
+      "moq": 500,
+      "quantity": 500,
+      "leadTimeDays": 42,
+      "freightUsd": 0,
+      "insuranceUsd": 0,
+      "originChargesUsd": 165,
+      "paymentTerms": "30% T/T deposit, 60% T/T before shipment, 10% T/T within 15 days after delivery",
+      "validityDays": 15,
+      "incoterm": "FOB Shenzhen",
+      "notes": "MOQ is exactly 500 units. Offer covers 60x60 40W LED panel, 3000K, IP20. CE/RoHS test reports and standard commercial documents available on request. Buyer to confirm NCM with customs broker prior to shipment."
+    },
+    {
+      "quoteId": "RFQ-BR-LED-60X60-001-Q3",
+      "supplier": {
+        "name": "Ningbo Everlight Electrical Manufacturing Co., Ltd.",
+        "country": "CN",
+        "city": "Ningbo",
+        "years": 6,
+        "rating": 4.4
+      },
+      "unitPriceUsd": 11.85,
+      "moq": 400,
+      "quantity": 500,
+      "leadTimeDays": 30,
+      "freightUsd": 0,
+      "insuranceUsd": 0,
+      "originChargesUsd": 95,
+      "paymentTerms": "30/60/10 by T/T: 30% advance, 60% against shipping documents, 10% after delivery",
+      "validityDays": 25,
+      "incoterm": "FOB Shenzhen",
+      "notes": "Price based on 500 units of LED ceiling panel 60x60, 40W, 3000K, IP20. Standard export packing included. CE/RoHS documents can be supplied if required. NCM 9405.42.00 provided by buyer should be validated by broker before customs filing."
+    }
+  ],
+  "ranked": [
+    {
+      "rank": 1,
+      "quote": {
+        "quoteId": "RFQ-BR-LED-60X60-001-Q3",
+        "supplier": {
+          "name": "Ningbo Everlight Electrical Manufacturing Co., Ltd.",
+          "country": "CN",
+          "city": "Ningbo",
+          "years": 6,
+          "rating": 4.4
+        },
+        "unitPriceUsd": 11.85,
+        "moq": 400,
+        "quantity": 500,
+        "leadTimeDays": 30,
+        "freightUsd": 0,
+        "insuranceUsd": 0,
+        "originChargesUsd": 95,
+        "paymentTerms": "30/60/10 by T/T: 30% advance, 60% against shipping documents, 10% after delivery",
+        "validityDays": 25,
+        "incoterm": "FOB Shenzhen",
+        "notes": "Price based on 500 units of LED ceiling panel 60x60, 40W, 3000K, IP20. Standard export packing included. CE/RoHS documents can be supplied if required. NCM 9405.42.00 provided by buyer should be validated by broker before customs filing."
+      },
+      "landedCost": {
+        "quoteId": "RFQ-BR-LED-60X60-001-Q3",
+        "supplier": "Ningbo Everlight Electrical Manufacturing Co., Ltd.",
+        "quantity": 500,
+        "fxUsdBrl": 5.42,
+        "fobUsd": 5925,
+        "originChargesUsd": 95,
+        "freightUsd": 0,
+        "insuranceUsd": 29.63,
+        "cifUsd": 6049.63,
+        "cifBrl": 32788.97,
+        "importDutyBrl": 5246.23,
+        "ipiBrl": 1901.76,
+        "icmsBrl": 9239.53,
+        "afrmmBrl": 0,
+        "fixedFeesBrl": 2154.23,
+        "bankSpreadBrl": 655.78,
+        "taxesBrl": 16387.52,
+        "feesBrl": 2810.01,
+        "totalBrl": 51986.5,
+        "totalUsd": 9591.61,
+        "landedUnitUsd": 19.18,
+        "landedUnitBrl": 103.97,
+        "effectiveTaxRate": 0.4998,
+        "landedMultiplier": 1.6188
+      },
+      "score": 0.994
+    },
+    {
+      "rank": 2,
+      "quote": {
+        "quoteId": "RFQ-BR-LED-60X60-001-Q1",
+        "supplier": {
+          "name": "Shenzhen Lumitek Lighting Co., Ltd.",
+          "country": "CN",
+          "city": "Shenzhen",
+          "years": 8,
+          "rating": 4.6
+        },
+        "unitPriceUsd": 12.35,
+        "moq": 300,
+        "quantity": 500,
+        "leadTimeDays": 35,
+        "freightUsd": 0,
+        "insuranceUsd": 0,
+        "originChargesUsd": 120,
+        "paymentTerms": "30% deposit / 60% against B/L copy / 10% after delivery",
+        "validityDays": 20,
+        "incoterm": "FOB Shenzhen",
+        "notes": "Price for 500 units of LED panel 60x60, 40W, 3000K, IP20. CE/RoHS documentation can be provided upon request. NCM 9405.42.00 should be confirmed by Brazilian customs broker before import clearance."
+      },
+      "landedCost": {
+        "quoteId": "RFQ-BR-LED-60X60-001-Q1",
+        "supplier": "Shenzhen Lumitek Lighting Co., Ltd.",
+        "quantity": 500,
+        "fxUsdBrl": 5.42,
+        "fobUsd": 6175,
+        "originChargesUsd": 120,
+        "freightUsd": 0,
+        "insuranceUsd": 30.88,
+        "cifUsd": 6325.88,
+        "cifBrl": 34286.24,
+        "importDutyBrl": 5485.8,
+        "ipiBrl": 1988.6,
+        "icmsBrl": 9639.85,
+        "afrmmBrl": 0,
+        "fixedFeesBrl": 2154.23,
+        "bankSpreadBrl": 685.72,
+        "taxesBrl": 17114.25,
+        "feesBrl": 2839.95,
+        "totalBrl": 54240.45,
+        "totalUsd": 10007.46,
+        "landedUnitUsd": 20.01,
+        "landedUnitBrl": 108.48,
+        "effectiveTaxRate": 0.4992,
+        "landedMultiplier": 1.6206
+      },
+      "score": 0.9465
+    },
+    {
+      "rank": 3,
+      "quote": {
+        "quoteId": "RFQ-BR-LED-60X60-001-Q2",
+        "supplier": {
+          "name": "Guangdong Brightstar Optoelectronics Ltd.",
+          "country": "CN",
+          "city": "Zhongshan",
+          "years": 12,
+          "rating": 4.8
+        },
+        "unitPriceUsd": 12.9,
+        "moq": 500,
+        "quantity": 500,
+        "leadTimeDays": 42,
+        "freightUsd": 0,
+        "insuranceUsd": 0,
+        "originChargesUsd": 165,
+        "paymentTerms": "30% T/T deposit, 60% T/T before shipment, 10% T/T within 15 days after delivery",
+        "validityDays": 15,
+        "incoterm": "FOB Shenzhen",
+        "notes": "MOQ is exactly 500 units. Offer covers 60x60 40W LED panel, 3000K, IP20. CE/RoHS test reports and standard commercial documents available on request. Buyer to confirm NCM with customs broker prior to shipment."
+      },
+      "landedCost": {
+        "quoteId": "RFQ-BR-LED-60X60-001-Q2",
+        "supplier": "Guangdong Brightstar Optoelectronics Ltd.",
+        "quantity": 500,
+        "fxUsdBrl": 5.42,
+        "fobUsd": 6450,
+        "originChargesUsd": 165,
+        "freightUsd": 0,
+        "insuranceUsd": 32.25,
+        "cifUsd": 6647.25,
+        "cifBrl": 36028.1,
+        "importDutyBrl": 5764.5,
+        "ipiBrl": 2089.63,
+        "icmsBrl": 10105.56,
+        "afrmmBrl": 0,
+        "fixedFeesBrl": 2154.23,
+        "bankSpreadBrl": 720.56,
+        "taxesBrl": 17959.69,
+        "feesBrl": 2874.79,
+        "totalBrl": 56862.57,
+        "totalUsd": 10491.25,
+        "landedUnitUsd": 20.98,
+        "landedUnitBrl": 113.73,
+        "effectiveTaxRate": 0.4985,
+        "landedMultiplier": 1.6266
+      },
+      "score": 0.8965
+    }
+  ],
+  "negotiation": {
+    "message": "Prezada Ningbo Everlight, agradecemos pela proposta para 500 unidades do Painel de LED 60x60 40W 3000K IP20, NCM 9405.42.00, destino São Paulo/SP. Como Ponte Trade está comparando alternativas com prazos e condições próximas, solicitamos uma revisão comercial: reduzir o preço unitário de USD 11,85 para USD 11,40 (aprox. 4%), ou, se não possível, considerar adiantamento menor que 30% ou prazo de entrega inferior a 30 dias. Mantemos quantidade, produto, NCM e destino inalterados. Podem confirmar uma proposta revisada ainda dentro da validade?",
+    "counterQuote": {
+      "quoteId": "RFQ-BR-LED-60X60-001-Q3-REV1",
+      "supplier": {
+        "name": "Ningbo Everlight Electrical Manufacturing Co., Ltd.",
+        "country": "CN",
+        "city": "Ningbo",
+        "years": 6,
+        "rating": 4.4
+      },
+      "unitPriceUsd": 11.4,
+      "moq": 400,
+      "quantity": 500,
+      "leadTimeDays": 30,
+      "freightUsd": 0,
+      "insuranceUsd": 0,
+      "originChargesUsd": 95,
+      "paymentTerms": "30/60/10 by T/T: 30% advance, 60% against shipping documents, 10% after delivery",
+      "validityDays": 20,
+      "incoterm": "FOB Shenzhen",
+      "notes": "Revised price based on 500 units of LED ceiling panel 60x60, 40W, 3000K, IP20. Standard export packing included. CE/RoHS documents can be supplied if required. NCM 9405.42.00 provided by buyer should be validated by broker before customs filing."
+    },
+    "accepted": true,
+    "originalQuoteId": "RFQ-BR-LED-60X60-001-Q3",
+    "finalQuoteId": "RFQ-BR-LED-60X60-001-Q3-REV1"
+  },
+  "po": {
+    "poNumber": "PONTE-PO-20261206-001",
+    "createdAt": "2026-12-06T22:03:30.847Z",
+    "status": "DRAFT",
+    "rfqId": "RFQ-BR-LED-60X60-001",
+    "buyer": {
+      "company": "Não informado",
+      "contactName": "Não informado",
+      "destinationCity": "São Paulo",
+      "destinationState": "São Paulo",
+      "destinationCountry": "BR"
+    },
+    "supplier": {
+      "name": "Ningbo Everlight Electrical Manufacturing Co., Ltd.",
+      "country": "CN",
+      "city": "Ningbo",
+      "rating": 4.4
+    },
+    "product": {
+      "name": "Painel de LED 60x60 40W",
+      "description": "Painéis de LED 60x60, 40W, 3000K, IP20.",
+      "ncm": "9405.42.00",
+      "quantity": 500,
+      "unit": "unidades",
+      "specs": [
+        "60x60",
+        "40W",
+        "3000K",
+        "IP20"
+      ]
+    },
+    "quantity": 500,
+    "unitPriceUsd": 11.4,
+    "totalUsd": 5700,
+    "incoterm": "FOB Shenzhen",
+    "originPort": "Shenzhen",
+    "destinationPort": "TBD",
+    "leadTimeDays": 30,
+    "paymentTerms": "30% deposit / 60% against B/L copy / 10% on arrival",
+    "milestones": [
+      {
+        "key": "deposit",
+        "label": "Deposit",
+        "bps": 3000,
+        "amountUsd": 1710
+      },
+      {
+        "key": "bill-of-lading",
+        "label": "Against B/L copy",
+        "bps": 6000,
+        "amountUsd": 3420
+      },
+      {
+        "key": "arrival",
+        "label": "On arrival",
+        "bps": 1000,
+        "amountUsd": 570
+      }
+    ],
+    "supplierBondUsd": 570,
+    "supplierBondBps": 1000,
+    "landedCost": {
+      "totalUsd": 9251.2,
+      "totalBrl": 50141.53,
+      "landedUnitUsd": 18.5,
+      "fxUsdBrl": 5.42
+    },
+    "terms": {
+      "poNumber": "PONTE-PO-20261206-001",
+      "rfqId": "RFQ-BR-LED-60X60-001",
+      "buyer": {
+        "company": "Não informado",
+        "destinationCity": "São Paulo",
+        "destinationState": "São Paulo",
+        "destinationCountry": "BR"
+      },
+      "supplier": {
+        "name": "Ningbo Everlight Electrical Manufacturing Co., Ltd.",
+        "country": "CN",
+        "city": "Ningbo"
+      },
+      "product": {
+        "name": "Painel de LED 60x60 40W",
+        "ncm": "9405.42.00",
+        "quantity": 500,
+        "unit": "unidades",
+        "specs": [
+          "60x60",
+          "40W",
+          "3000K",
+          "IP20"
+        ]
+      },
+      "unitPriceUsd": 11.4,
+      "totalUsd": 5700,
+      "incoterm": "FOB Shenzhen",
+      "originPort": "Shenzhen",
+      "destinationPort": "TBD",
+      "leadTimeDays": 30,
+      "paymentTerms": "30% deposit / 60% against B/L copy / 10% on arrival",
+      "milestonesBps": [
+        3000,
+        6000,
+        1000
+      ],
+      "supplierBondBps": 1000,
+      "currency": "USD",
+      "generatedBy": "ponte-agent-m2"
+    },
+    "termsHash": "0x8faffd34122e4435b9526c9dd0ced2ab8d427e296ff66386867762341ed78a44",
+    "termsUri": "ipfs://8faffd34122e4435b9526c9dd0ced2ab8d427e296ff66386867762341ed78a44",
+    "onchain": {
+      "chainId": 421614,
+      "escrow": null,
+      "txHash": null
+    },
+    "notes": [
+      "Draft generated by the Ponte M2 mock pipeline.",
+      "Terms hash is SHA-256 over canonical JSON; on-chain use will switch to the escrow's termsHash convention.",
+      "Supplier bond and escrow addresses are wired in M3/M4."
+    ]
+  },
+  "ncmConfirmation": {
+    "code": "9405.42.00",
+    "rationale": "Painel luminoso de LED para iluminação geral, 40W, 3000K, IP20, provavelmente classificável como luminária de LED.",
+    "confidence": 0.84,
+    "evidence": "NCM 9405.42 corresponde a luminárias e aparelhos de iluminação de LED; descrição indica painel de LED para iluminação, não apenas módulo/fonte de luz.",
+    "selectedFromCandidates": true,
+    "confirmedBy": "human",
+    "confirmedAt": "2026-12-06T22:03:30.847Z",
+    "disclaimer": "NCM classification must be confirmed by a Brazilian customs broker before filing."
+  },
+  "meta": {
+    "pipeline": "ponte-agent-m3b",
+    "provider": "live",
+    "generatedAt": "2026-12-06T22:03:30.847Z",
+    "decisionRule": "lowest landed unit cost; lead time/rating are tie-breakers only",
+    "ncmConfirmed": true
+  },
+  "bundle": {
+    "version": "1.0",
+    "createdAt": "2026-12-06T22:03:30.847Z",
+    "rfq": {
+      "rfqId": "RFQ-BR-LED-60X60-001",
+      "buyer": {
+        "company": "Não informado",
+        "contactName": "Não informado",
+        "destinationCity": "São Paulo",
+        "destinationState": "São Paulo",
+        "destinationCountry": "BR"
+      },
+      "product": {
+        "name": "Painel de LED 60x60 40W",
+        "description": "Painéis de LED 60x60, 40W, 3000K, IP20.",
+        "ncm": "9405.42.00",
+        "quantity": 500,
+        "unit": "unidades",
+        "targetUnitPriceUsd": 12.5,
+        "specs": [
+          "60x60",
+          "40W",
+          "3000K",
+          "IP20"
+        ]
+      },
+      "trade": {
+        "incoterm": "FOB Shenzhen",
+        "originPort": "Shenzhen",
+        "destinationPort": "TBD",
+        "requestedDeliveryDays": 45,
+        "paymentTerms": "30/60/10",
+        "currency": "USD"
+      },
+      "compliance": [
+        "CE",
+        "RoHS"
+      ],
+      "notes": "NCM não informado pelo comprador; solicitada recomendação para confirmação antes do cálculo do custo final. Empresa, contato, e-mail e porto de destino não informados; campos de exibição preenchidos com placeholders. O NCM foi deixado em branco porque não foi informado e não deve ser inventado.",
+      "ncmConfirmation": {
+        "code": "9405.42.00",
+        "rationale": "Painel luminoso de LED para iluminação geral, 40W, 3000K, IP20, provavelmente classificável como luminária de LED.",
+        "confidence": 0.84,
+        "evidence": "NCM 9405.42 corresponde a luminárias e aparelhos de iluminação de LED; descrição indica painel de LED para iluminação, não apenas módulo/fonte de luz.",
+        "selectedFromCandidates": true,
+        "confirmedBy": "human",
+        "confirmedAt": "2026-12-06T22:03:30.847Z",
+        "disclaimer": "NCM classification must be confirmed by a Brazilian customs broker before filing."
+      }
+    },
+    "quotes": [
+      {
+        "quoteId": "RFQ-BR-LED-60X60-001-Q1",
+        "supplier": {
+          "name": "Shenzhen Lumitek Lighting Co., Ltd.",
+          "country": "CN",
+          "city": "Shenzhen",
+          "years": 8,
+          "rating": 4.6
+        },
+        "unitPriceUsd": 12.35,
+        "moq": 300,
+        "quantity": 500,
+        "leadTimeDays": 35,
+        "freightUsd": 0,
+        "insuranceUsd": 0,
+        "originChargesUsd": 120,
+        "paymentTerms": "30% deposit / 60% against B/L copy / 10% after delivery",
+        "validityDays": 20,
+        "incoterm": "FOB Shenzhen",
+        "notes": "Price for 500 units of LED panel 60x60, 40W, 3000K, IP20. CE/RoHS documentation can be provided upon request. NCM 9405.42.00 should be confirmed by Brazilian customs broker before import clearance."
+      },
+      {
+        "quoteId": "RFQ-BR-LED-60X60-001-Q2",
+        "supplier": {
+          "name": "Guangdong Brightstar Optoelectronics Ltd.",
+          "country": "CN",
+          "city": "Zhongshan",
+          "years": 12,
+          "rating": 4.8
+        },
+        "unitPriceUsd": 12.9,
+        "moq": 500,
+        "quantity": 500,
+        "leadTimeDays": 42,
+        "freightUsd": 0,
+        "insuranceUsd": 0,
+        "originChargesUsd": 165,
+        "paymentTerms": "30% T/T deposit, 60% T/T before shipment, 10% T/T within 15 days after delivery",
+        "validityDays": 15,
+        "incoterm": "FOB Shenzhen",
+        "notes": "MOQ is exactly 500 units. Offer covers 60x60 40W LED panel, 3000K, IP20. CE/RoHS test reports and standard commercial documents available on request. Buyer to confirm NCM with customs broker prior to shipment."
+      },
+      {
+        "quoteId": "RFQ-BR-LED-60X60-001-Q3",
+        "supplier": {
+          "name": "Ningbo Everlight Electrical Manufacturing Co., Ltd.",
+          "country": "CN",
+          "city": "Ningbo",
+          "years": 6,
+          "rating": 4.4
+        },
+        "unitPriceUsd": 11.85,
+        "moq": 400,
+        "quantity": 500,
+        "leadTimeDays": 30,
+        "freightUsd": 0,
+        "insuranceUsd": 0,
+        "originChargesUsd": 95,
+        "paymentTerms": "30/60/10 by T/T: 30% advance, 60% against shipping documents, 10% after delivery",
+        "validityDays": 25,
+        "incoterm": "FOB Shenzhen",
+        "notes": "Price based on 500 units of LED ceiling panel 60x60, 40W, 3000K, IP20. Standard export packing included. CE/RoHS documents can be supplied if required. NCM 9405.42.00 provided by buyer should be validated by broker before customs filing."
+      }
+    ],
+    "negotiation": {
+      "message": "Prezada Ningbo Everlight, agradecemos pela proposta para 500 unidades do Painel de LED 60x60 40W 3000K IP20, NCM 9405.42.00, destino São Paulo/SP. Como Ponte Trade está comparando alternativas com prazos e condições próximas, solicitamos uma revisão comercial: reduzir o preço unitário de USD 11,85 para USD 11,40 (aprox. 4%), ou, se não possível, considerar adiantamento menor que 30% ou prazo de entrega inferior a 30 dias. Mantemos quantidade, produto, NCM e destino inalterados. Podem confirmar uma proposta revisada ainda dentro da validade?",
+      "counterQuote": {
+        "quoteId": "RFQ-BR-LED-60X60-001-Q3-REV1",
+        "supplier": {
+          "name": "Ningbo Everlight Electrical Manufacturing Co., Ltd.",
+          "country": "CN",
+          "city": "Ningbo",
+          "years": 6,
+          "rating": 4.4
+        },
+        "unitPriceUsd": 11.4,
+        "moq": 400,
+        "quantity": 500,
+        "leadTimeDays": 30,
+        "freightUsd": 0,
+        "insuranceUsd": 0,
+        "originChargesUsd": 95,
+        "paymentTerms": "30/60/10 by T/T: 30% advance, 60% against shipping documents, 10% after delivery",
+        "validityDays": 20,
+        "incoterm": "FOB Shenzhen",
+        "notes": "Revised price based on 500 units of LED ceiling panel 60x60, 40W, 3000K, IP20. Standard export packing included. CE/RoHS documents can be supplied if required. NCM 9405.42.00 provided by buyer should be validated by broker before customs filing."
+      },
+      "accepted": true,
+      "originalQuoteId": "RFQ-BR-LED-60X60-001-Q3",
+      "finalQuoteId": "RFQ-BR-LED-60X60-001-Q3-REV1"
+    },
+    "po": {
+      "poNumber": "PONTE-PO-20261206-001",
+      "createdAt": "2026-12-06T22:03:30.847Z",
+      "status": "DRAFT",
+      "rfqId": "RFQ-BR-LED-60X60-001",
+      "buyer": {
+        "company": "Não informado",
+        "contactName": "Não informado",
+        "destinationCity": "São Paulo",
+        "destinationState": "São Paulo",
+        "destinationCountry": "BR"
+      },
+      "supplier": {
+        "name": "Ningbo Everlight Electrical Manufacturing Co., Ltd.",
+        "country": "CN",
+        "city": "Ningbo",
+        "rating": 4.4
+      },
+      "product": {
+        "name": "Painel de LED 60x60 40W",
+        "description": "Painéis de LED 60x60, 40W, 3000K, IP20.",
+        "ncm": "9405.42.00",
+        "quantity": 500,
+        "unit": "unidades",
+        "specs": [
+          "60x60",
+          "40W",
+          "3000K",
+          "IP20"
+        ]
+      },
+      "quantity": 500,
+      "unitPriceUsd": 11.4,
+      "totalUsd": 5700,
+      "incoterm": "FOB Shenzhen",
+      "originPort": "Shenzhen",
+      "destinationPort": "TBD",
+      "leadTimeDays": 30,
+      "paymentTerms": "30% deposit / 60% against B/L copy / 10% on arrival",
+      "milestones": [
+        {
+          "key": "deposit",
+          "label": "Deposit",
+          "bps": 3000,
+          "amountUsd": 1710
+        },
+        {
+          "key": "bill-of-lading",
+          "label": "Against B/L copy",
+          "bps": 6000,
+          "amountUsd": 3420
+        },
+        {
+          "key": "arrival",
+          "label": "On arrival",
+          "bps": 1000,
+          "amountUsd": 570
+        }
+      ],
+      "supplierBondUsd": 570,
+      "supplierBondBps": 1000,
+      "landedCost": {
+        "totalUsd": 9251.2,
+        "totalBrl": 50141.53,
+        "landedUnitUsd": 18.5,
+        "fxUsdBrl": 5.42
+      },
+      "terms": {
+        "poNumber": "PONTE-PO-20261206-001",
+        "rfqId": "RFQ-BR-LED-60X60-001",
+        "buyer": {
+          "company": "Não informado",
+          "destinationCity": "São Paulo",
+          "destinationState": "São Paulo",
+          "destinationCountry": "BR"
+        },
+        "supplier": {
+          "name": "Ningbo Everlight Electrical Manufacturing Co., Ltd.",
+          "country": "CN",
+          "city": "Ningbo"
+        },
+        "product": {
+          "name": "Painel de LED 60x60 40W",
+          "ncm": "9405.42.00",
+          "quantity": 500,
+          "unit": "unidades",
+          "specs": [
+            "60x60",
+            "40W",
+            "3000K",
+            "IP20"
+          ]
+        },
+        "unitPriceUsd": 11.4,
+        "totalUsd": 5700,
+        "incoterm": "FOB Shenzhen",
+        "originPort": "Shenzhen",
+        "destinationPort": "TBD",
+        "leadTimeDays": 30,
+        "paymentTerms": "30% deposit / 60% against B/L copy / 10% on arrival",
+        "milestonesBps": [
+          3000,
+          6000,
+          1000
+        ],
+        "supplierBondBps": 1000,
+        "currency": "USD",
+        "generatedBy": "ponte-agent-m2"
+      },
+      "termsHash": "0x8faffd34122e4435b9526c9dd0ced2ab8d427e296ff66386867762341ed78a44",
+      "termsUri": "ipfs://8faffd34122e4435b9526c9dd0ced2ab8d427e296ff66386867762341ed78a44",
+      "onchain": {
+        "chainId": 421614,
+        "escrow": null,
+        "txHash": null
+      },
+      "notes": [
+        "Draft generated by the Ponte M2 mock pipeline.",
+        "Terms hash is SHA-256 over canonical JSON; on-chain use will switch to the escrow's termsHash convention.",
+        "Supplier bond and escrow addresses are wired in M3/M4."
+      ]
+    },
+    "milestones": [
+      {
+        "index": 0,
+        "key": "deposit",
+        "label": "Deposit",
+        "bps": 3000,
+        "amountUsd": 1710,
+        "status": "PENDING"
+      },
+      {
+        "index": 1,
+        "key": "bill-of-lading",
+        "label": "Against B/L copy",
+        "bps": 6000,
+        "amountUsd": 3420,
+        "status": "PENDING"
+      },
+      {
+        "index": 2,
+        "key": "arrival",
+        "label": "On arrival",
+        "bps": 1000,
+        "amountUsd": 570,
+        "status": "PENDING"
+      }
+    ],
+    "termsHash": "0x8faffd34122e4435b9526c9dd0ced2ab8d427e296ff66386867762341ed78a44",
+    "bundleHash": "0x1a04bb75251ccf32339ff49201ce5fa89f6aa2fe26c8e14933f92ac2497909ee"
+  }
+}

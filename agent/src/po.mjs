@@ -7,10 +7,13 @@ export const SUPPLIER_BOND_BPS = 1000;
 
 function stableStringify(value) {
   if (Array.isArray(value)) {
-    return `[${value.map(stableStringify).join(",")}]`;
+    return `[${value.map((item) => (item === undefined ? "null" : stableStringify(item))).join(",")}]`;
   }
   if (value !== null && typeof value === "object") {
-    const keys = Object.keys(value).sort();
+    // Match JSON.stringify: object properties with undefined values are omitted.
+    const keys = Object.keys(value)
+      .filter((key) => value[key] !== undefined)
+      .sort();
     return `{${keys
       .map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`)
       .join(",")}}`;
@@ -46,6 +49,10 @@ export function chooseFinalQuote(originalQuote, counterQuote) {
     return { quote: counterQuote, accepted: true };
   }
   return { quote: originalQuote, accepted: false };
+}
+
+export function computeTermsHash(terms) {
+  return `0x${createHash("sha256").update(stableStringify(terms)).digest("hex")}`;
 }
 
 export function buildPurchaseOrder({
@@ -112,9 +119,7 @@ export function buildPurchaseOrder({
     generatedBy: "ponte-agent-m2",
   };
 
-  const termsHash = `0x${createHash("sha256")
-    .update(stableStringify(terms))
-    .digest("hex")}`;
+  const termsHash = computeTermsHash(terms);
 
   const po = {
     poNumber,

@@ -10,11 +10,12 @@ export function createProvider({
   mode = process.env.LLM_MODE || "mock",
   env = process.env,
   fixturesDir = path.join(agentRoot, "fixtures"),
+  rfqFixture = null,
   fetchImpl = globalThis.fetch,
 } = {}) {
   const normalized = String(mode).toLowerCase();
   if (normalized === "mock") {
-    return new MockProvider({ fixturesDir });
+    return new MockProvider({ fixturesDir, ...(rfqFixture ? { rfqFixture } : {}) });
   }
   if (normalized === "live") {
     if (!env.LLM_BASE_URL) throw new ProviderConfigError("LLM_BASE_URL is required in live mode");

@@ -8,6 +8,7 @@ import { MockProvider } from "../src/providers/mock.mjs";
 import { createProvider } from "../src/providers/index.mjs";
 import { runPipeline } from "../src/pipeline.mjs";
 import { chooseFinalQuote, splitMilestones } from "../src/po.mjs";
+import { hashBundle } from "../src/bundle.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const fixtures = path.join(here, "..", "fixtures");
@@ -42,6 +43,9 @@ test("mock pipeline runs RFQ -> quotes -> landed cost -> negotiation -> PO", asy
   assert.equal(po.landedCost.landedUnitUsd, 23.94);
   assert.match(po.termsHash, /^0x[0-9a-f]{64}$/);
   assert.equal(po.termsUri, `ipfs://${po.termsHash.slice(2)}`);
+  assert.equal(result.bundle.termsHash, po.termsHash);
+  assert.equal(result.bundle.bundleHash, hashBundle(result.bundle));
+  assert.equal(result.bundle.milestones.length, 3);
 });
 
 test("the same inputs produce the same terms hash", async () => {

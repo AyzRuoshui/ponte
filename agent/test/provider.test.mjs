@@ -92,6 +92,17 @@ test("live provider strips markdown fences", async () => {
   assert.deepEqual(await provider.parseRfq("buyer"), rfq);
 });
 
+test("live provider normalizes an omitted NCM to NOT_INFORMED", async () => {
+  const noNcm = structuredClone(rfq);
+  delete noNcm.product.ncm;
+  const provider = createProvider({
+    mode: "live",
+    env: { LLM_BASE_URL: "https://api.example.com/v1", LLM_API_KEY: "k", LLM_STREAM: "false" },
+    fetchImpl: async () => chatResponse(noNcm),
+  });
+  assert.equal((await provider.parseRfq("buyer")).product.ncm, "NOT_INFORMED");
+});
+
 test("invalid JSON and HTTP errors surface, with no fallback", async () => {
   const badJson = createProvider({
     mode: "live",

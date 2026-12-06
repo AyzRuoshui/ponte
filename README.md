@@ -4,7 +4,7 @@
 
 > External name: **Ponte Trade** (Portuguese "ponte" = bridge). The repository and Solidity contracts keep the short name `Ponte`.
 >
-> Status: **M3-A — live agent + Sepolia deployment**. Contracts v1 are deployed on Arbitrum Sepolia (addresses below); 72 contract tests and 23 agent tests pass. Agent runs the mock pipeline or the live `hy4-flash` pipeline (streaming, no rule-engine fallback): RFQ → 3 quotes → landed cost → one negotiation round → draft PO. Frontend and demo are M4 work.
+> Status: **M3-B — NCM gate, dispute module, attestation service, canonical document bundle**. Contracts v1 are deployed on Arbitrum Sepolia (addresses below); the M3-B `DisputeModule` is implemented and tested locally but not deployed. **83 contract tests** and **44 agent tests** pass. Agent runs the mock pipeline or the live `hy4-flash` pipeline (streaming, no rule-engine fallback): RFQ → NCM recommendation/human confirmation when missing → 3 quotes → landed cost → one negotiation round → draft PO → bundle. Frontend and demo are M4 work.
 
 ## Problem
 
@@ -46,9 +46,9 @@ Ponte narrows the scope to one flow: **a purchase order for physical goods, fund
 └──────┬───────────┘                                  │
        │ release / refund                             │ bond
        ▼                                              │
-┌──────────────┐                              ┌───────┴────────┐
+┌──────────────┐                              ┌────────────────┐
 │ Supplier (CN)│ ◄──────── documents ──────── │ DisputeModule  │
-└──────────────┘                              │  (M2)          │
+└──────────────┘                              │  (M3-B)        │
                                               └────────────────┘
 ```
 
@@ -60,18 +60,22 @@ On-chain, `TradeEscrow` is the only contract that moves escrowed funds. `Supplie
 ponte/
 ├── src/
 │   ├── TradeEscrow.sol          # milestones, attestations, refunds, dispute hooks
+│   ├── DisputeModule.sol       # freeze, AI proposal, appeal, split/refund, bond slash
 │   ├── SupplierRegistry.sol    # supplier profiles and USDG bonds
 │   ├── MockUSDG.sol            # 6-decimal test stablecoin (Sepolia only)
 │   └── libraries/TradeTypes.sol
 ├── test/
 │   ├── TradeEscrow.t.sol       # lifecycle, guards, EIP-712, disputes, fuzz
+│   ├── DisputeModule.t.sol     # arbitration lifecycle and escrow wiring
+│   ├── Attestation.t.sol       # EIP-712 domain/typehash vector
 │   ├── SupplierRegistry.t.sol
 │   └── MockUSDG.t.sol
 ├── script/Deploy.s.sol         # Sepolia/local deploy script
+├── script/DeployDisputeModule.s.sol
 ├── agent/
-│   ├── src/                    # RFQ, quotes, landed cost, negotiation, PO
+│   ├── src/                    # RFQ, NCM gate, quotes, landed cost, negotiation, PO, bundle, attestation
 │   ├── fixtures/               # deterministic mock inputs
-│   ├── test/                   # 22 node:test tests
+│   ├── test/                   # 44 node:test tests
 │   └── README.md
 ├── docs/
 │   ├── SPEC.md                 # protocol specification
@@ -86,6 +90,7 @@ ponte/
 | Contract | Responsibility |
 | --- | --- |
 | `TradeEscrow` | Creates POs, escrows USDG, verifies EIP-712 document attestations, releases milestones after the challenge window, handles refunds and dispute hooks. |
+| `DisputeModule` | Opens disputes, freezes a milestone, proposes an AI split, allows a human appeal, finalizes/refunds, and slashes bonds before resolution. |
 | `SupplierRegistry` | Supplier registration, bond top-up/withdraw, per-trade bond locks, slashing, trade counters. |
 | `MockUSDG` | Test-only 6-decimal ERC-20 with a 1,000 USDG/hour faucet. Never use on mainnet. |
 
@@ -100,16 +105,17 @@ Key parameters (all bounded by the owner):
 | Minimum attestation confidence | 80 | 0–100 |
 | Max trade amount | 1,000,000 USDG | > 0 |
 
-## Agent (M2)
+## Agent (M3-B)
 
-The M2 agent lives in `agent/` and is a zero-dependency Node.js service:
+The agent lives in `agent/` and is a Node.js service. The mock pipeline is fixture-driven; the attestation service uses `viem`.
 
 ```bash
+npm install --prefix agent
 node agent/src/cli.mjs --pretty
 node --test agent/test/*.test.mjs
 ```
 
-It runs `buyer text → structured RFQ → 3 supplier quotes → landed-cost comparison → one negotiation round → draft PO` with 30/60/10 milestones and a 10% supplier bond. The default `mock` provider is fixture-driven; `live` uses an OpenAI-compatible endpoint with `hy4-flash`. A live failure is surfaced, never silently replaced by a rule engine. See `agent/README.md` for the landed-cost model, fixtures, and limitations.
+It runs `buyer text → structured RFQ → [NCM recommendation + human confirmation] → 3 supplier quotes → landed-cost comparison → one negotiation round → draft PO → canonical bundle` with 30/60/10 milestones and a 10% supplier bond. When the buyer did not provide a usable NCM, the pipeline stops at `AWAITING_NCM_CONFIRMATION`, lists up to three candidates with rationale/evidence, and never selects one itself. `--resume <result> --confirm-ncm <code>` continues with the same RFQ. The default `mock` provider is fixture-driven; `live` uses an OpenAI-compatible endpoint with `hy4-flash` in SSE streaming mode. A live failure is surfaced, never silently replaced by a rule engine. See `agent/README.md` for the landed-cost model, NCM flow, bundle, attestation service and limitations.
 
 ## Quick start
 
@@ -125,11 +131,12 @@ forge test
 forge coverage --report summary
 
 # agent (mock mode, no API key required)
+npm install --prefix agent
 node agent/src/cli.mjs --pretty
 node --test agent/test/*.test.mjs
 ```
 
-Expected: `72` contract tests and `22` agent tests pass. Coverage on the three contracts is about 95% lines / 100% functions for `TradeEscrow`.
+Expected: `83` contract tests and `44` agent tests pass. Coverage on the original three contracts is about 95% lines / 100% functions for `TradeEscrow` (M3-B `DisputeModule` adds its own suite).
 
 ## Deploy to Arbitrum Sepolia
 
@@ -178,6 +185,8 @@ DocumentAttestation(
 ```
 
 Domain: `EIP712("Ponte", "1")`, chainId, verifying contract. The escrow rejects signatures from anyone other than the current `attestor`, expired signatures, signatures valid for more than 24 hours, low confidence, bundle mismatches, and reused digests. The challenge period starts when the attestation is accepted.
+
+The off-chain signer/verifier is `agent/src/attestation.mjs`; `agent/src/attestation-server.mjs` exposes `POST /sign` and `POST /verify` (optional `x-ponte-token`). The service signs the bundle's `bundleHash`; `bundle.termsHash` is independently checked against the PO's canonical terms and is the same bytes32 passed to `TradeEscrow`. `test/Attestation.t.sol` and `agent/test/attestation.test.mjs` pin the domain, typehash and a fixed vector.
 
 ## Security notes
 

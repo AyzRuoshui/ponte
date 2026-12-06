@@ -1,0 +1,23 @@
+{
+  "candidates": [
+    {
+      "code": "9405.11.00",
+      "confidence": 0.82,
+      "rationale": "Flat 600x600 mm LED panel for ceiling or wall mounting; the description points to a complete LED luminaire rather than a bare LED emitter.",
+      "evidence": "Product is a finished 40W LED panel with housing, diffuser and driver, sold as a lighting fixture."
+    },
+    {
+      "code": "9405.40.00",
+      "confidence": 0.55,
+      "rationale": "Residual heading for other electric lighting fittings if the panel is classified as a fitting rather than a complete luminaire.",
+      "evidence": "Could apply if the imported article is a frame/diffuser kit without the LED light source."
+    },
+    {
+      "code": "8539.50.00",
+      "confidence": 0.28,
+      "rationale": "Covers LED lamps/light sources in some classifications; only relevant if the panel is treated as a replaceable LED module rather than a complete fixture.",
+      "evidence": "The RFQ describes a complete panel, so this is a lower-confidence fallback."
+    }
+  ],
+  "disclaimer": "Candidate list for human review only; final NCM classification must be confirmed by a Brazilian customs broker before filing."
+}

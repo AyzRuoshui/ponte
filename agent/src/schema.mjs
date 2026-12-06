@@ -1,3 +1,5 @@
+import { isValidNcm, normalizeNcm } from "./ncm.mjs";
+
 export class SchemaError extends Error {
   constructor(path, message) {
     super(`${path}: ${message}`);
@@ -103,6 +105,30 @@ export function validateRfq(rfq, path = "rfq") {
   );
   if (rfq.notes !== undefined) string(rfq.notes, `${path}.notes`, { max: 2000 });
   return rfq;
+}
+
+export function validateNcmRecommendation(recommendation, path = "ncmRecommendation") {
+  object(recommendation, path);
+  const candidates = array(recommendation.candidates, `${path}.candidates`, { min: 1, max: 3 });
+  const codes = new Set();
+  candidates.forEach((candidate, i) => {
+    const at = `${path}.candidates[${i}]`;
+    object(candidate, at);
+    const raw = string(candidate.code, `${at}.code`, { max: 20 });
+    const normalized = normalizeNcm(raw);
+    if (!normalized || !isValidNcm(normalized)) {
+      fail(`${at}.code`, "expected an 8-digit NCM code (dddd.dd.dd or 8 digits)");
+    }
+    if (codes.has(normalized)) fail(`${at}.code`, "duplicate NCM candidate");
+    codes.add(normalized);
+    number(candidate.confidence, `${at}.confidence`, { min: 0, max: 1 });
+    string(candidate.rationale, `${at}.rationale`, { max: 1000 });
+    if (candidate.evidence !== undefined) string(candidate.evidence, `${at}.evidence`, { max: 1000 });
+  });
+  if (recommendation.disclaimer !== undefined) {
+    string(recommendation.disclaimer, `${path}.disclaimer`, { max: 1000 });
+  }
+  return recommendation;
 }
 
 export function validateQuote(quote, path = "quote") {

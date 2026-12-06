@@ -1,6 +1,9 @@
 import { rankQuotes, computeLandedCost } from "./landedCost.mjs";
 import { buildPurchaseOrder, chooseFinalQuote } from "./po.mjs";
+import { buildBundle } from "./bundle.mjs";
+import { buildNcmConfirmation, hasUsableNcm, normalizeNcm } from "./ncm.mjs";
 import {
+  validateNcmRecommendation,
   validateNegotiation,
   validateQuotes,
   validateRfq,
@@ -8,27 +11,87 @@ import {
 } from "./schema.mjs";
 
 /**
- * M2 pipeline:
- *   natural language -> RFQ -> 3 quotes -> landed cost -> rank ->
- *   one negotiation round -> PO.
+ * Pipeline:
+ *   natural language -> RFQ -> [NCM recommendation + human confirmation] ->
+ *   3 quotes -> landed cost -> rank -> one negotiation round -> PO.
  *
- * Provider failures are surfaced, never replaced with a rule engine.
+ * When the buyer did not provide a usable NCM, the pipeline stops at
+ * AWAITING_NCM_CONFIRMATION and never chooses a candidate itself. The caller
+ * must pass a human-confirmed `confirmedNcm` to continue.
  */
 export async function runPipeline({
   input,
+  rfq: providedRfq = null,
   provider,
   taxProfile,
   now = new Date(),
   sequence = 1,
+  confirmedNcm = null,
+  ncmRecommendation = null,
 }) {
   if (!provider) throw new Error("runPipeline: provider is required");
-  if (typeof input !== "string" || input.trim() === "") {
-    throw new Error("runPipeline: input must be a non-empty string");
-  }
   validateTaxProfile(taxProfile);
 
-  const rfq = await provider.parseRfq(input);
-  validateRfq(rfq);
+  let rfq;
+  if (providedRfq) {
+    validateRfq(providedRfq);
+    rfq = structuredClone(providedRfq);
+  } else {
+    if (typeof input !== "string" || input.trim() === "") {
+      throw new Error("runPipeline: input must be a non-empty string when no RFQ is supplied");
+    }
+    rfq = await provider.parseRfq(input);
+    validateRfq(rfq);
+  }
+
+  let ncmConfirmation = null;
+  const rfqNcm = normalizeNcm(rfq.product.ncm);
+
+  if (!hasUsableNcm(rfq)) {
+    if (!confirmedNcm) {
+      if (typeof provider.recommendNcm !== "function") {
+        throw new Error("provider does not implement recommendNcm");
+      }
+      const recommendation = validateNcmRecommendation(await provider.recommendNcm(rfq));
+      return {
+        status: "AWAITING_NCM_CONFIRMATION",
+        rfq,
+        ncmRecommendation: recommendation,
+        meta: {
+          pipeline: "ponte-agent-m3b",
+          provider: provider.mode,
+          generatedAt: now.toISOString(),
+          decisionRule: "human NCM confirmation required before landed cost",
+        },
+      };
+    }
+
+    const selected = normalizeNcm(confirmedNcm);
+    if (!selected) throw new Error(`invalid confirmed NCM: ${confirmedNcm}`);
+    if (ncmRecommendation) {
+      validateNcmRecommendation(ncmRecommendation);
+      ncmConfirmation = buildNcmConfirmation({
+        code: selected,
+        recommendation: ncmRecommendation,
+        now,
+      });
+    } else {
+      ncmConfirmation = {
+        code: selected,
+        selectedFromCandidates: false,
+        confirmedBy: "human",
+        confirmedAt: now.toISOString(),
+        disclaimer: "NCM classification must be confirmed by a Brazilian customs broker before filing.",
+      };
+    }
+    rfq = {
+      ...rfq,
+      product: { ...rfq.product, ncm: selected },
+      ncmConfirmation,
+    };
+  } else if (confirmedNcm && normalizeNcm(confirmedNcm) !== rfqNcm) {
+    throw new Error("confirmedNcm conflicts with the NCM already present in the RFQ");
+  }
 
   const quotes = await provider.collectQuotes(rfq);
   validateQuotes(quotes, rfq);
@@ -49,7 +112,8 @@ export async function runPipeline({
     sequence,
   });
 
-  return {
+  const result = {
+    status: "COMPLETE",
     rfq,
     quotes,
     ranked,
@@ -60,11 +124,15 @@ export async function runPipeline({
       finalQuoteId: final.quote.quoteId,
     },
     po,
+    ncmConfirmation,
     meta: {
-      pipeline: "ponte-agent-m2-v1",
+      pipeline: "ponte-agent-m3b",
       provider: provider.mode,
       generatedAt: now.toISOString(),
       decisionRule: "lowest landed unit cost; lead time/rating are tie-breakers only",
+      ncmConfirmed: Boolean(ncmConfirmation) || Boolean(rfqNcm),
     },
   };
+  result.bundle = buildBundle(result, { createdAt: now });
+  return result;
 }

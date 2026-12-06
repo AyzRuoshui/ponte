@@ -1,9 +1,10 @@
 import {
+  validateNcmRecommendation,
   validateNegotiation,
   validateQuotes,
   validateRfq,
 } from "../schema.mjs";
-import { negotiationPrompt, quotesPrompt, rfqPrompt } from "../prompts.mjs";
+import { ncmPrompt, negotiationPrompt, quotesPrompt, rfqPrompt } from "../prompts.mjs";
 
 export class ProviderConfigError extends Error {
   constructor(message) {
@@ -182,6 +183,28 @@ export class HttpProvider {
   async parseRfq(input) {
     const prompt = rfqPrompt(input);
     const parsed = await this.chatJson(prompt);
+    // The live model may omit non-critical display fields. Fill only explicit
+    // placeholders; never infer NCM, quantity, price, destination or deadline.
+    if (parsed?.product) {
+      if (parsed.product.ncm == null || String(parsed.product.ncm).trim() === "") {
+        parsed.product.ncm = "NOT_INFORMED";
+      }
+      if (!parsed.product.unit) parsed.product.unit = "piece";
+      if (!parsed.product.description) parsed.product.description = parsed.product.name || "TBD";
+    }
+    if (parsed?.buyer) {
+      if (!parsed.buyer.company) parsed.buyer.company = "Buyer (TBD)";
+      if (!parsed.buyer.contactName) parsed.buyer.contactName = "Buyer contact (TBD)";
+      if (!parsed.buyer.destinationState) parsed.buyer.destinationState = "TBD";
+      if (!parsed.buyer.destinationCountry) parsed.buyer.destinationCountry = "BR";
+    }
+    if (parsed?.trade) {
+      if (!parsed.trade.incoterm) parsed.trade.incoterm = "FOB";
+      if (!parsed.trade.originPort) parsed.trade.originPort = "TBD";
+      if (!parsed.trade.destinationPort) parsed.trade.destinationPort = "TBD";
+      if (!parsed.trade.paymentTerms) parsed.trade.paymentTerms = "TBD";
+      if (!parsed.trade.currency) parsed.trade.currency = "USD";
+    }
     return validateRfq(parsed);
   }
 
@@ -190,6 +213,12 @@ export class HttpProvider {
     const parsed = await this.chatJson(prompt);
     const quotes = Array.isArray(parsed) ? parsed : parsed?.quotes;
     return validateQuotes(quotes, rfq);
+  }
+
+  async recommendNcm(rfq) {
+    const prompt = ncmPrompt(rfq);
+    const parsed = await this.chatJson(prompt);
+    return validateNcmRecommendation(parsed);
   }
 
   async negotiate(rfq, quote, ranked) {

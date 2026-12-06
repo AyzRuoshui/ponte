@@ -3,14 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Ponte Trade agent: RFQ, three quotes, landed cost, one negotiation round, purchase order.",
+  "description": "Ponte Trade agent: NCM confirmation gate, RFQ, quotes, landed cost, negotiation, PO, canonical bundle, EIP-712 attestation.",
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "demo": "node src/cli.mjs --input fixtures/buyer-request.txt --mode mock --pretty",
-    "pipeline": "node src/cli.mjs"
+    "pipeline": "node src/cli.mjs",
+    "attestation": "node src/attestation-server.mjs",
+    "verify-bundle": "node src/verify-bundle.mjs"
   },
   "engines": {
     "node": ">=20"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "viem": "^2.58.10"
+  }
 }
