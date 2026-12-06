@@ -194,7 +194,7 @@ node agent/src/verify-bundle.mjs agent/examples/m4-live-bundle.json
 
 ## 6. 交付状态
 
-- 实现/文档提交：`（提交后回填）`
+- M4 commit：`b5d73c7`（`feat(m4): deploy DisputeModule, add live demo and submission package`）
 - 仓库：`https://github.com/AyzRuoshui/ponte`
 - 本报告：`docs/M4-REPORT.md`
 - 视频：`docs/demo/ponte-m4-demo.mp4`
