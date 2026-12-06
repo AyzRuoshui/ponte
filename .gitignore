@@ -1,0 +1,23 @@
+# Foundry
+out/
+cache/
+broadcast/
+deployments/*.json
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+.pnpm-store/
+dist/
+.next/
+coverage/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
